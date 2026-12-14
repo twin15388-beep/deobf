@@ -9,7 +9,7 @@ from scripts.sanitize_aztup_deepwoken import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'dobf scripts 1.0' / 'Deepwoken - Aztup main (src).lua'
+OUTPUT = ROOT / 'catalog' / 'Deepwoken - Aztup main (src).lua'
 EXPECTED_SHA256 = '969da5328b0211fa1067ad6964603566aed208ae8d47012accfe642b34745ea5'
 
 

@@ -28,17 +28,17 @@ REPORTS = (ROOT / "reports/game-sources-2026-10-22-wad.json",
            ROOT / "reports/game-sources-2026-10-23-wad.json",
            ROOT / "reports/game-sources-2026-10-23-popular.json")
 LUA_TESTS = {
-    "dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua":
+    "catalog/Your Bizarre Adventure - Revenge Hub.lua":
         ("tests/test_yba_revenge_hub.lua", "mock_game_assertions", None),
-    "dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua":
+    "catalog/Jujutsu Shenanigans - Sonic Moveset.lua":
         ("tests/test_jjs_sonic_static.lua", "static_body_assertions", None),
-    "dobf scripts 1.0/Slap Battles - Tryhard AI Demo.lua":
+    "catalog/Slap Battles - Tryhard AI Demo.lua":
         ("tests/test_wad_batch2_static.lua", "static_body_assertions", "slapbattles"),
-    "dobf scripts 1.0/Prison Life - volmaks ESP Freecam.lua":
+    "catalog/Prison Life - volmaks ESP Freecam.lua":
         ("tests/test_wad_batch2_static.lua", "static_body_assertions", "prisonlife"),
-    "dobf scripts 1.0/Work at a Pizza Place - Order4.lua":
+    "catalog/Work at a Pizza Place - Order4.lua":
         ("tests/test_wad_batch2_static.lua", "static_body_assertions", "pizzaplace"),
-    "dobf scripts 1.0/Murder Mystery 2 - volmaks Coin Farm.lua":
+    "catalog/Murder Mystery 2 - volmaks Coin Farm.lua":
         ("tests/test_wad_batch2_static.lua", "static_body_assertions", "mm2"),
 }
 
@@ -128,10 +128,10 @@ class WadManifestTests(unittest.TestCase):
 
     def test_verifier_rejects_altered_evidence_or_license(self):
         artifacts = load_artifacts()
-        name = "dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua"
+        name = "catalog/Your Bizarre Adventure - Revenge Hub.lua"
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "dobf scripts 1.0").mkdir(parents=True)
+            (root / "catalog").mkdir(parents=True)
             published = root / name
             published.write_bytes((ROOT / name).read_bytes())
             report = root / "report.json"
@@ -172,14 +172,14 @@ class WadManifestTests(unittest.TestCase):
 
     def test_verifier_rejects_unregistered_wad_file(self):
         artifacts = load_artifacts()
-        name = "dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua"
+        name = "catalog/Jujutsu Shenanigans - Sonic Moveset.lua"
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "dobf scripts 1.0").mkdir(parents=True)
+            (root / "catalog").mkdir(parents=True)
             (root / name).write_bytes((ROOT / name).read_bytes())
             report = root / "report.json"
             stray = json.loads(json.dumps(artifacts[name]))
-            stray["published_path"] = "dobf scripts 1.0/Jujutsu Shenanigans - Other.lua"
+            stray["published_path"] = "catalog/Jujutsu Shenanigans - Other.lua"
             (root / stray["published_path"]).write_bytes((ROOT / name).read_bytes())
             report.write_text(json.dumps({"artifacts": [stray]}), encoding="utf-8")
             with patch.object(verify_results, "ROOT", root), patch.object(

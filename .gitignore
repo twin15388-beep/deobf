@@ -2,7 +2,7 @@ __pycache__/
 *.py[cod]
 
 # Never stage future local analysis scratch or Lua compiler output.
-/local-results/
+/work/
 /luac.out
 *.luac
 node_modules/
@@ -11,6 +11,6 @@ node_modules/
 *.har
 /captures/
 
-# working tree: cloned tools, build objects, corpora (too large for git)
-work/
+# local build cache outside the tracked tree: Luau source tree and objects
+/work_cache/
 _work/

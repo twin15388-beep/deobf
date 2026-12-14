@@ -1,6 +1,6 @@
 # Три новых WAD-восстановления: Slap Battles, Prison Life и Work at a Pizza Place — 23 октября 2026
 
-**Добавлены три игровых Lua, раскрытых из защищённых входов, и ни одного нового `(src)`.** В [`dobf scripts 1.0/`](../dobf%20scripts%201.0/README.md) теперь **66 файлов: 31 восстановление/частичный результат и 35 прежних `(src)`**. Все три — полное статическое раскрытие WeAreDevs/WAD: тело вывода декодера перенесено целиком (в одном случае — минус одна строка, см. ниже), добавлены только наши заголовки с происхождением и полные тексты MIT-лицензий. Входы взяты из уже закреплённых MIT-коммитов через `git clone`; Pastefy и API для получения скриптов не использовались, ключи не подбирались, защищённый top-level не исполнялся, Roblox не запускался. [Манифест с SHA-256](game-sources-2026-10-23-wad.json).
+**Добавлены три игровых Lua, раскрытых из защищённых входов, и ни одного нового `(src)`.** В [`catalog/`](../catalog/README.md) теперь **66 файлов: 31 восстановление/частичный результат и 35 прежних `(src)`**. Все три — полное статическое раскрытие WeAreDevs/WAD: тело вывода декодера перенесено целиком (в одном случае — минус одна строка, см. ниже), добавлены только наши заголовки с происхождением и полные тексты MIT-лицензий. Входы взяты из уже закреплённых MIT-коммитов через `git clone`; Pastefy и API для получения скриптов не использовались, ключи не подбирались, защищённый top-level не исполнялся, Roblox не запускался. [Манифест с SHA-256](game-sources-2026-10-23-wad.json).
 
 > **Предел проверки.** Для всех трёх файлов есть только **статические** проверки тела и компиляция Lua 5.1 (14/15/14 утверждений). Поведенческих макетов нет сознательно: top-level каждого скрипта строит GUI или Drawing-объекты, регистрирует действия ContextActionService, а два из трёх ещё и исполняют внешние UI-библиотеки через `loadstring(game:HttpGet(...))`, так что макет проверял бы в основном сам макет. В манифесте у всех трёх `mock_game_assertions: 0`, и [`verify_results.py`](../scripts/verify_results.py) не принимает такой файл без `static_body_assertions`.
 
@@ -8,9 +8,9 @@
 
 | Игра | Защищённый вход (закреплённый коммит, MIT) | Вход | Результат |
 | --- | --- | --- | --- |
-| Slap Battles | [`CelerityRBLX/Roblox@5fe709f2`](https://github.com/CelerityRBLX/Roblox/blob/5fe709f2a15f8b9e900529bc32d6badb78437607/Slap%20Battles/Tryhard%20AI%20Demo.lua), `Slap Battles/Tryhard AI Demo.lua`, WAD v1.0.0 (баннер есть) | 250 479 байт, `71dd77491da4f847ff87ecc3303b01a8973c6d36e007cbcaba8d5ee2490d5a67` | [Slap Battles - Tryhard AI Demo.lua](../dobf%20scripts%201.0/Slap%20Battles%20-%20Tryhard%20AI%20Demo.lua), 39 746 байт (тело 36 249 / 1 149 строк), `50b539dd90e82201b454e9ab051a625d939dd6c39fbaec69b194225a3db5ca55` |
-| Prison Life | [`volmaksDev/My-Scripts@231da028`](https://github.com/volmaksDev/My-Scripts/blob/231da028cc84a5e0dcd9ece97a0008aec47dc794/Prison%20Life), файл `Prison Life`, **без** баннера v1.0.0 (`--force`) | 250 071 байт, `ba3ecd9f3315cf751c7bef4d5825661704e7546285182f4bf1ba798d504ae547` | [Prison Life - volmaks ESP Freecam.lua](../dobf%20scripts%201.0/Prison%20Life%20-%20volmaks%20ESP%20Freecam.lua), 29 945 байт (тело 25 760 / 1 090 строк), `ce8afdaf2f324ba29b9297bba7e02fc8947555d62ad14b695eb38370515580ca` |
-| Work at a Pizza Place | [`volmaksDev/My-Scripts@231da028`](https://github.com/volmaksDev/My-Scripts/blob/231da028cc84a5e0dcd9ece97a0008aec47dc794/Additional/Orders/Order4.lua), `Additional/Orders/Order4.lua`, WAD v1.0.0 (баннер есть) | 276 344 байт, `796bb79caa7a4f6007ad692376ed9f93eff233204943fb77ed62976d1bd0d3c3` | [Work at a Pizza Place - Order4.lua](../dobf%20scripts%201.0/Work%20at%20a%20Pizza%20Place%20-%20Order4.lua), 36 002 байт (тело 32 083 / 1 244 строки), `32b4c26b698205df649d5c8cc520530bc26e9a16bb5a0cf328a6c639cc963706` |
+| Slap Battles | [`CelerityRBLX/Roblox@5fe709f2`](https://github.com/CelerityRBLX/Roblox/blob/5fe709f2a15f8b9e900529bc32d6badb78437607/Slap%20Battles/Tryhard%20AI%20Demo.lua), `Slap Battles/Tryhard AI Demo.lua`, WAD v1.0.0 (баннер есть) | 250 479 байт, `71dd77491da4f847ff87ecc3303b01a8973c6d36e007cbcaba8d5ee2490d5a67` | [Slap Battles - Tryhard AI Demo.lua](../catalog/Slap%20Battles%20-%20Tryhard%20AI%20Demo.lua), 39 746 байт (тело 36 249 / 1 149 строк), `50b539dd90e82201b454e9ab051a625d939dd6c39fbaec69b194225a3db5ca55` |
+| Prison Life | [`volmaksDev/My-Scripts@231da028`](https://github.com/volmaksDev/My-Scripts/blob/231da028cc84a5e0dcd9ece97a0008aec47dc794/Prison%20Life), файл `Prison Life`, **без** баннера v1.0.0 (`--force`) | 250 071 байт, `ba3ecd9f3315cf751c7bef4d5825661704e7546285182f4bf1ba798d504ae547` | [Prison Life - volmaks ESP Freecam.lua](../catalog/Prison%20Life%20-%20volmaks%20ESP%20Freecam.lua), 29 945 байт (тело 25 760 / 1 090 строк), `ce8afdaf2f324ba29b9297bba7e02fc8947555d62ad14b695eb38370515580ca` |
+| Work at a Pizza Place | [`volmaksDev/My-Scripts@231da028`](https://github.com/volmaksDev/My-Scripts/blob/231da028cc84a5e0dcd9ece97a0008aec47dc794/Additional/Orders/Order4.lua), `Additional/Orders/Order4.lua`, WAD v1.0.0 (баннер есть) | 276 344 байт, `796bb79caa7a4f6007ad692376ed9f93eff233204943fb77ed62976d1bd0d3c3` | [Work at a Pizza Place - Order4.lua](../catalog/Work%20at%20a%20Pizza%20Place%20-%20Order4.lua), 36 002 байт (тело 32 083 / 1 244 строки), `32b4c26b698205df649d5c8cc520530bc26e9a16bb5a0cf328a6c639cc963706` |
 
 SHA-256 тел после раскрытия: `d361a868982123ee11967e68838621d991cadb99bf0618089c1a22343c79459d` (Slap Battles), `386b65e3930a8c119b6f578050d7377e41687784621a1385fce35b8bf5f2c3f7` (Prison Life), `8c44e114dbb72d3f89447a3d35deed150b59fc3fe67844f587c4ef6780f38113` (Pizza Place). Инструмент — закреплённый [`prostone4/Prometheus-Deobfuscator@6ee3291e`](../sources/manifest.json) через [`prepare_pdeobf.py`](../scripts/prepare_pdeobf.py); повторный прогон побайтово тот же. Лицензии обоих репозиториев (MIT, SHA-256 `24ba1203…` и `c5a94d03…`) вставлены в заголовки между `MIT LICENSE BEGIN/END`. Имена `f1..f21`, `v1..v90`, `p1..p30` **назначены декодером**; заголовки и пояснения — работа составителя.
 
@@ -53,14 +53,14 @@ SHA-256 тел после раскрытия: `d361a868982123ee11967e68838621d99
 ## Проверки и воспроизведение
 
 ```bash
-python3 scripts/prepare_pdeobf.py local-results/pdeobf-pinned
+python3 scripts/prepare_pdeobf.py work/pdeobf-pinned
 node --max-old-space-size=6144 \
-  local-results/pdeobf-pinned/prostone4--Prometheus-Deobfuscator-6ee3291ec83f/bin/pdeobf.js \
-  local-results/inputs/SB-Tryhard.lua --force -o local-results/wad-out/sb-tryhard.lua
+  work/pdeobf-pinned/prostone4--Prometheus-Deobfuscator-6ee3291ec83f/bin/pdeobf.js \
+  work/inputs/SB-Tryhard.lua --force -o work/wad-out/sb-tryhard.lua
 
-python3 scripts/prepare_lua51.py local-results/lua51          # интерпретатор Lua 5.1.1
+python3 scripts/prepare_lua51.py work/lua51          # интерпретатор Lua 5.1.1
 for c in slapbattles prisonlife pizzaplace; do
-  local-results/lua51/lua5.1 tests/test_wad_batch2_static.lua '<опубликованный файл>' "$c"
+  work/lua51/lua5.1 tests/test_wad_batch2_static.lua '<опубликованный файл>' "$c"
 done
 ```
 
@@ -77,4 +77,4 @@ done
 - **volmaksDev/My-Scripts, остальное:** `Additional/testR.lua` — Luraph v14.7, `Additional/tst.lua` — Luraph v14.8 (рабочего инструмента нет), `Additional/d.lua` — дамп числовых констант VM, `luraph.lua`/`meshes2.0.luau`/`mm2_meshes`/`UI.lua`/`Linoria.lua`/`WindUI.lua` — не игровой код.
 - **Пять приоритетных игр** (Lone Survival, Trident Survival, Slayers 2, GPO, King Legacy) нового допустимого входа по-прежнему не дали: см. [отчёт 22 октября](game-sources-2026-10-22-wad.md#отрицательные-результаты-этого-прохода). Счётчик по ним не менялся.
 
-**Контроль:** сырые входы, выводы декодера, клоны сторонних репозиториев и собранный интерпретатор лежат в игнорируемом `local-results/` и в Git не добавлены; HAR, ключи и чужие защищённые образцы не коммитились.
+**Контроль:** сырые входы, выводы декодера, клоны сторонних репозиториев и собранный интерпретатор лежат в игнорируемом `work/` и в Git не добавлены; HAR, ключи и чужие защищённые образцы не коммитились.

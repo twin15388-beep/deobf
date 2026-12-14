@@ -3,7 +3,7 @@
   "scope": "Two WeAreDevs/WAD v1.0.0 protected game scripts recovered from MIT-licensed pinned commits; no new (src), no Pastefy, no script retrieval through APIs",
   "artifacts": [
     {
-      "published_path": "dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua",
+      "published_path": "catalog/Your Bizarre Adventure - Revenge Hub.lua",
       "game": "Your Bizarre Adventure",
       "variant": "Revenge Hub (volmaks.dev)",
       "status": "deobfuscated",
@@ -156,7 +156,7 @@
       "modifications": []
     },
     {
-      "published_path": "dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua",
+      "published_path": "catalog/Jujutsu Shenanigans - Sonic Moveset.lua",
       "game": "Jujutsu Shenanigans",
       "variant": "Sonic (Naoya moveset rework by celerity)",
       "status": "deobfuscated",

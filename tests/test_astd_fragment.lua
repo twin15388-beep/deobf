@@ -1,5 +1,5 @@
 -- Isolated smoke test for the selected ASTD bytecode fragments, not a Roblox test.
--- Usage: lua5.1 tests/test_astd_fragment.lua 'dobf scripts 1.0/All Star Tower Defense - Assasine03 Autofarm (partial).lua'
+-- Usage: lua5.1 tests/test_astd_fragment.lua 'catalog/All Star Tower Defense - Assasine03 Autofarm (partial).lua'
 local file = assert(arg[1])
 local calls = { remote = {}, waited = {} }
 local localPlayer = { PlayerGui = { HUD = { NextWaveVote = { Visible = true } } } }

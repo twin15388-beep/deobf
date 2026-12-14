@@ -1,8 +1,8 @@
 # Дополнительный поиск крупных игровых Luau — 21 октября 2026
 
-**Итог этого прохода: два новых содержательных файла, всего 57 в [`dobf scripts 1.0/`](../dobf%20scripts%201.0/README.md).** Один — статическое раскрытие собственной таблицы строк Anime War RNG; второй — крупный **открытый исходник** Deepwoken `(src)`, не деобфускация. Оба закреплены по коммиту и SHA-256, снабжены оригинальной лицензией MIT, компилируются Luau. Игровые скрипты **не запускались в Roblox**; серверные действия, полная совместимость с текущими версиями игр и безопасность сторонних зависимостей не доказаны. [Машинный манифест с SHA-256](game-sources-2026-10-21-extra.json).
+**Итог этого прохода: два новых содержательных файла, всего 57 в [`catalog/`](../catalog/README.md).** Один — статическое раскрытие собственной таблицы строк Anime War RNG; второй — крупный **открытый исходник** Deepwoken `(src)`, не деобфускация. Оба закреплены по коммиту и SHA-256, снабжены оригинальной лицензией MIT, компилируются Luau. Игровые скрипты **не запускались в Roblox**; серверные действия, полная совместимость с текущими версиями игр и безопасность сторонних зависимостей не доказаны. [Машинный манифест с SHA-256](game-sources-2026-10-21-extra.json).
 
-## 1. Anime War RNG — [WaveHub, статически раскрытый код](../dobf%20scripts%201.0/Anime%20War%20RNG%20-%20WaveHub.lua)
+## 1. Anime War RNG — [WaveHub, статически раскрытый код](../catalog/Anime%20War%20RNG%20-%20WaveHub.lua)
 
 **Происхождение:** MIT [`wavechayakon/WaveHub@198b5d26877c44b0533b6c3f1826a87515d59faf/games/anime-war-rng.lua`](https://github.com/wavechayakon/WaveHub/blob/198b5d26877c44b0533b6c3f1826a87515d59faf/games/anime-war-rng.lua), SHA-256 входа `7377afb9d1b8cc7d6390b504080a4f8cddb5f04bb2373c7179dbca4397f4f643`. Статус: **все обнаруженные вызовы конкретного строкового шифра раскрыты**, исходное тело программы после дешифратора сохранено; **это не восстановление внешней библиотеки и не тест в Roblox**. SHA-256 результата `92354aa770eaf8ff8a9c6db397b0af280b415ab22667af6bb2f3f98b11af3b96`.
 
@@ -25,7 +25,7 @@
 
 **Границы полноты:** статический шифр строк снят полностью **в данном закреплённом файле**; остальное тело уже было читаемым. Нет исходника WindUI, Roblox Shared-модулей/сервера и доказательства, что 83 remotes реально существуют сейчас. Не путать этот тип восстановления с полноценным снятием Luraph/MoonSec VM.
 
-## 2. Deepwoken — [Aztup main (src), с отключённой автоотправкой](../dobf%20scripts%201.0/Deepwoken%20-%20Aztup%20main%20%28src%29.lua)
+## 2. Deepwoken — [Aztup main (src), с отключённой автоотправкой](../catalog/Deepwoken%20-%20Aztup%20main%20%28src%29.lua)
 
 **Происхождение:** MIT [`ModerkaScripts/Aztup-Hub-V3@45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/DeepWoken.lua`](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/DeepWoken.lua). Оригинал 7 781 строк / 224 784 байта, SHA-256 `535232a58188f77c8793fbd25b2433fe7d05e1a913cf619b36bbc5c960bae190`. **Статус — `(src)`, это открытый исходник, НЕ деобфускация.** В результате 7 727 строк с заголовком / 223 925 байт, SHA-256 `969da5328b0211fa1067ad6964603566aed208ae8d47012accfe642b34745ea5`.
 
@@ -42,7 +42,7 @@
 
 **Изменения относительно исходника (воспроизводимый `scripts/sanitize_aztup_deepwoken.py`):** удалены импорт неиспользуемого `AnalyticsAPI`, безусловный `logError` HTTP POST с именем аккаунта на пустой URL, недостижимый блок Auto Loot Analytics с POST, периодический POST датасета parry-timing на `aztupscripts.xyz`; пустой отладочный `Webhook.new('')` заменён локальным `warn`. Сбор датасета парирования уже был закомментирован в закреплённом источнике. Остальные игровые обработчики сохранены; **это изменённый `(src)`**, а не оригинал байт-в-байт. `luau-compile --null` принял изменённый файл. Поведение в Roblox не проверено.
 
-**Оставшиеся зависимости и риски:** модуль **не автономен**: нужны глобалы/`sharedRequire`, классы, конфигурация и UI оригинального Aztup Hub. Стартовый запрос списка модераторов на сторонний сайт с `websiteKey` и две загрузки MP3 через `AudioPlayer` **не удалены**; остаются опциональные webhook-настройки для ores/Animal King. Очищена **только эта игровая Lua-часть**; другие файлы оригинального Aztup Hub могут вести собственную аналитику и не проходили полный аудит. Зависимость от сторонних запросов и версий Roblox сохраняется. Этот вариант содержательно отличается от уже опубликованного маленького [`Deepwoken - Aztup Race Changer (src)`](../dobf%20scripts%201.0/Deepwoken%20-%20Aztup%20Race%20Changer%20%28src%29.lua): тот меняет локальную косметику, **не** расу на сервере.
+**Оставшиеся зависимости и риски:** модуль **не автономен**: нужны глобалы/`sharedRequire`, классы, конфигурация и UI оригинального Aztup Hub. Стартовый запрос списка модераторов на сторонний сайт с `websiteKey` и две загрузки MP3 через `AudioPlayer` **не удалены**; остаются опциональные webhook-настройки для ores/Animal King. Очищена **только эта игровая Lua-часть**; другие файлы оригинального Aztup Hub могут вести собственную аналитику и не проходили полный аудит. Зависимость от сторонних запросов и версий Roblox сохраняется. Этот вариант содержательно отличается от уже опубликованного маленького [`Deepwoken - Aztup Race Changer (src)`](../catalog/Deepwoken%20-%20Aztup%20Race%20Changer%20%28src%29.lua): тот меняет локальную косметику, **не** расу на сервере.
 
 ## Почему 13 тыс. строк или 76 тыс. строк — ещё не восстановленный игровой UI
 
@@ -60,13 +60,13 @@
 
 ```bash
 # Сначала получить закреплённые MIT-исходники из GitHub git clone (не через site API и не pastefy.app).
-python -m scripts.decode_wavehub_anime_war_rng /path/to/WaveHub/games/anime-war-rng.lua 'dobf scripts 1.0/Anime War RNG - WaveHub.lua'
+python -m scripts.decode_wavehub_anime_war_rng /path/to/WaveHub/games/anime-war-rng.lua 'catalog/Anime War RNG - WaveHub.lua'
 python -m scripts.verify_wavehub_strings /path/to/WaveHub/games/anime-war-rng.lua /path/to/luau
-python -m scripts.sanitize_aztup_deepwoken /path/to/Aztup-Hub-V3/files/games/DeepWoken.lua 'dobf scripts 1.0/Deepwoken - Aztup main (src).lua'
+python -m scripts.sanitize_aztup_deepwoken /path/to/Aztup-Hub-V3/files/games/DeepWoken.lua 'catalog/Deepwoken - Aztup main (src).lua'
 python scripts/verify_results.py
 python -m unittest tests.test_wavehub_anime_war_rng tests.test_aztup_deepwoken_sanitizer
-luau-compile --null 'dobf scripts 1.0/Anime War RNG - WaveHub.lua'
-luau-compile --null 'dobf scripts 1.0/Deepwoken - Aztup main (src).lua'
+luau-compile --null 'catalog/Anime War RNG - WaveHub.lua'
+luau-compile --null 'catalog/Deepwoken - Aztup main (src).lua'
 ```
 
 `verify_wavehub_strings.py` создаёт **временный файл исключительно с исходным строковым декодером**, не запускает игровой Lua. Остальные команды также не исполняют игровую программу; компиляция не подтверждает прохождение античита и серверные результаты. Для MoonSec V3 нет доступного локально проверенного lifter; Luraph v14.9 и LUAST остаются нерешёнными. Другие приоритеты (Trident Survival, Demonfall, Anime Vanguards, VV Ultimatum, отдельная игра Illegal Sorcer, полноценный King Legacy) **не получили в этом проходе нового проверяемого игрового Lua**: часть найденных вариантов — нелицензированные защищённые файлы либо только загрузчики. [Предыдущие 55 результатов и их ограничения](game-sources-2026-10-21-followup.md) остаются в силе.

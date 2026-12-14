@@ -612,6 +612,34 @@
       "files": 24,
       "omitted_files": 0,
       "notes": "Pure-Lua lexer/parser/AST toolkit; runs on the Lua 5.1 build from scripts/prepare_lua51.py."
+    },
+    {
+      "repository": "caomod2077/Deobfuscator-Luraph-V15",
+      "url": "https://github.com/caomod2077/Deobfuscator-Luraph-V15",
+      "commit": "892b48ac200e9deda6cd6fd3142bf66abed393c6",
+      "license": "MIT",
+      "family": "Luraph v15 / v14.x",
+      "language": "JavaScript/Python",
+      "kind": "devirtualizer",
+      "archive": "sources/caomod2077--Deobfuscator-Luraph-V15.zip",
+      "sha256": "ff7ccded7a40f8fe9f9bf3b3db600f5676e3aa557338c6904cbce0d4e4c1fa7e",
+      "files": 89,
+      "omitted_files": 8,
+      "notes": "Replaces the loose root archive Deobfuscator-Luraph-V15-master.zip (same upstream commit 892b48a). Binaries and the v15.1. deobfuscated sample corpus are omitted."
+    },
+    {
+      "repository": "binxgtl/luau-vmp-deobf",
+      "url": "https://github.com/binxgtl/luau-vmp-deobf",
+      "commit": "2ef18387b69e94ce71e42d2b2c2456329f208f99",
+      "license": "see LICENSE",
+      "family": "Luau VM / Luraph v14.x",
+      "language": "Python",
+      "kind": "devirtualizer",
+      "archive": "sources/binxgtl--luau-vmp-deobf.zip",
+      "sha256": "5722834bd16fe1574013717906af5e944950a9734da277fd477eb67b93209d6b",
+      "files": 182,
+      "omitted_files": 0,
+      "notes": "Replaces the loose root archive luau-vmp-deobf-main.zip (same upstream commit 2ef1838)."
     }
   ]
 }

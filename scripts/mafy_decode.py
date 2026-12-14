@@ -6,7 +6,7 @@ two shuffled hex blobs, three repeating XOR keys, a deterministic LCG shuffle an
 a final `loadstring`.  Nothing has to be executed to recover the payload.
 
 Layout produced by the obfuscator (line numbers from a real sample in
-`local-results/scan/`):
+`work/scan/`):
 
     cVXGFYPcG  = {20 hex chunks}   -- blob A, stored out of order
     lg1qynhyCUt1pS = {20 integers}  -- put chunk i at position perm[i]

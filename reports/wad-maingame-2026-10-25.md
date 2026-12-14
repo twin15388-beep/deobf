@@ -24,7 +24,7 @@
 | `standard.lua` — штатный вывод закреплённого декодера | 37 756 | 1 552 | `2ce3fd9e125e5cb24422c9e42dfe457b8fb706537ee99b0ce283276707ec46b2` |
 | `complete.lua` — полное тело (релифт стадии + наш декодер строк) | 63 781 | 2 623 | `870c998ceb936c738fc851c52c5da3238a55e6e92eca9e4e53b5cf6021555b05` |
 
-Оба файла лежат в игнорируемом `local-results/work_wad2/` (в Git не добавлялись — см. «Права»).
+Оба файла лежат в игнорируемом `work/work_wad2/` (в Git не добавлялись — см. «Права»).
 
 ## Что делает скрипт
 
@@ -108,9 +108,9 @@
 Воспроизведение (нужен собранный декодер и `node`):
 
 ```bash
-python3 scripts/prepare_pdeobf.py local-results/pdeobf-pinned/prostone4--Prometheus-Deobfuscator-6ee3291ec83f
-node --max-old-space-size=6144 local-results/pdeobf-pinned/.../bin/pdeobf.js <вход> --force -o standard.lua
-# промежуточный кадр и релифт — локальные скрипты local-results/work_wad2/{run_trace,lift_stage05}.js
+python3 scripts/prepare_pdeobf.py work/pdeobf-pinned/prostone4--Prometheus-Deobfuscator-6ee3291ec83f
+node --max-old-space-size=6144 work/pdeobf-pinned/.../bin/pdeobf.js <вход> --force -o standard.lua
+# промежуточный кадр и релифт — локальные скрипты work/work_wad2/{run_trace,lift_stage05}.js
 python3 scripts/wad_hidden_strings.py rewrite relift_noopt.lua complete.lua
 python3 scripts/wad_hidden_strings.py selftest
 ```
@@ -120,7 +120,7 @@ python3 scripts/wad_hidden_strings.py selftest
 - Два прогона декодера: `standard.lua` побайтово одинаков (`2ce3fd9e…`).
 - `complete.lua` воспроизводится нашим декодером из `relift_noopt.lua` **побайтово**
   (`870c998c…`, 1 452 замены).
-- Синтаксис: `local-results/lua51/lua5.1` (`loadfile`) — **OK** для обоих файлов;
+- Синтаксис: `work/lua51/lua5.1` (`loadfile`) — **OK** для обоих файлов;
   `luau-compile --text` — **OK** для обоих.
 - Полнота по маркерам: 36 из 36 ключевых строк (`ESP Enabled`, `ForceHitVector`,
   `ScreenPointToRay`, `AdjustSpring`, `CrosshairManager`, все вкладки/кнопки…) есть в
@@ -156,7 +156,7 @@ python3 scripts/wad_hidden_strings.py selftest
 
 Лицензия и разрешение на перераспространение у входа **не подтверждены** (файл передан
 пользователем, источника/репозитория нет). Поэтому ни `standard.lua`, ни `complete.lua`,
-ни вход в Git и в каталог `dobf scripts 1.0/` не добавлены; в отчёте — только описание
+ни вход в Git и в каталог `catalog/` не добавлены; в отчёте — только описание
 поведения, имена функций и короткие строковые константы. Если владелец каталога
 подтвердит права, файл можно оформить как `ui_library`/чит-клиент (не «игровое тело»):
 remotes и игровых обработчиков в нём нет.

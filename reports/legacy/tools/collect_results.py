@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect pipeline outputs into deobf-report/results/ and build INDEX.md.
+"""Collect pipeline outputs into reports/legacy/results/ and build INDEX.md.
 
 usage: collect_results.py SRC_ROOT DEST_ROOT
 SRC_ROOT layout: SRC_ROOT/<group>/<sample>/{deobfuscated.lua,PARTS.md,LOG.txt}

@@ -3,7 +3,7 @@
   "scope": "Only protected, game-specific Lua; no new (src), no Pastefy, no script retrieval through APIs",
   "artifacts": [
     {
-      "published_path": "dobf scripts 1.0/Zero Academia - ZeroScripts (partial).lua",
+      "published_path": "catalog/Zero Academia - ZeroScripts (partial).lua",
       "game": "Zero Academia",
       "status": "deobfuscated",
       "mode": "partial: 8 manually rewritten handlers from corrected isolated Lua 5.1 prototypes",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "published_path": "dobf scripts 1.0/Fight Your Zombie - MoMoHub.lua",
+      "published_path": "catalog/Fight Your Zombie - MoMoHub.lua",
       "game": "Fight Your Zombie",
       "status": "deobfuscated",
       "mode": "static WeAreDevs/WAD v1.0.0 decode: entire tool output plus provenance header",
@@ -89,7 +89,7 @@
       "candidate_place_url": "https://www.roblox.com/games/92683694220101/Fight-Your-Zombie"
     },
     {
-      "published_path": "dobf scripts 1.0/Item Factory - MoonSec V3 (partial).lua",
+      "published_path": "catalog/Item Factory - MoonSec V3 (partial).lua",
       "game": "Item Factory",
       "status": "deobfuscated",
       "mode": "partial: 10 manually rewritten game-specific handlers/helpers from selected valid MoonSec V3 -> Lua 5.1 child prototypes; invalid root excluded",
@@ -161,7 +161,7 @@
       "candidate_place_url": "https://www.roblox.com/games/7280506312/Item-Factory"
     },
     {
-      "published_path": "dobf scripts 1.0/Anime Fighters Simulator - PSU (partial).lua",
+      "published_path": "catalog/Anime Fighters Simulator - PSU (partial).lua",
       "game": "Anime Fighters Simulator",
       "status": "deobfuscated",
       "mode": "partial: 10 manually rewritten gameplay handlers from selected Lua 5.1 PSU child prototypes after three narrow CALL-handler corrections",

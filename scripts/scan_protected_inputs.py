@@ -6,8 +6,8 @@ repositories and it prints one row per protected file, so the expensive work
 (devirtualisation, behaviour tracing) starts from a ranked list instead of a
 guess.  Nothing is executed and nothing is decoded here — this is triage only.
 
-    python3 scripts/scan_protected_inputs.py local-results/scan
-    python3 scripts/scan_protected_inputs.py local-results/scan --json out.json
+    python3 scripts/scan_protected_inputs.py work/scan
+    python3 scripts/scan_protected_inputs.py work/scan --json out.json
     python3 scripts/scan_protected_inputs.py sample.lua --min-size 0
 
 Families come from headers the obfuscators write themselves; a hit means the

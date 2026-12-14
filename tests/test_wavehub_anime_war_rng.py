@@ -11,7 +11,7 @@ from scripts.decode_wavehub_anime_war_rng import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "dobf scripts 1.0" / "Anime War RNG - WaveHub.lua"
+OUTPUT = ROOT / "catalog" / "Anime War RNG - WaveHub.lua"
 STANDARD = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
 

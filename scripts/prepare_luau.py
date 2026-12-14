@@ -18,10 +18,10 @@ What the resulting binaries are used for:
 CMake is not part of the image. Either install a system CMake or fetch the
 PyPI wheel into a local directory::
 
-    pip3 install --target local-results/pylibs cmake
-    PYTHONPATH=local-results/pylibs local-results/pylibs/bin/cmake --version
+    pip3 install --target work/pylibs cmake
+    PYTHONPATH=work/pylibs work/pylibs/bin/cmake --version
 
-This script also looks for ``local-results/pylibs/bin/cmake`` automatically.
+This script also looks for ``work/pylibs/bin/cmake`` automatically.
 
 Usage::
 
@@ -54,17 +54,17 @@ ANALYZE_TARGET = "Luau.Analyze.CLI"
 
 def cmake() -> str:
     for candidate in (shutil.which("cmake"),
-                      str(ROOT / "local-results" / "pylibs" / "bin" / "cmake")):
+                      str(ROOT / "work" / "pylibs" / "bin" / "cmake")):
         if candidate and Path(candidate).is_file() and os.access(candidate, os.X_OK):
             return candidate
     raise SystemExit(
         "cmake not found; install it or run:\n"
-        "  pip3 install --target local-results/pylibs cmake")
+        "  pip3 install --target work/pylibs cmake")
 
 
 def run(command: list[str], cwd: Path | None = None) -> str:
     environment = dict(os.environ)
-    local_libs = str(ROOT / "local-results" / "pylibs")
+    local_libs = str(ROOT / "work" / "pylibs")
     if Path(local_libs).is_dir():
         environment["PYTHONPATH"] = os.pathsep.join(
             filter(None, [local_libs, environment.get("PYTHONPATH")]))

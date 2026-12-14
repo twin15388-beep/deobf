@@ -7,7 +7,7 @@
 -- mostly exercise the mock. What is checked here is (a) that the recovered body
 -- still compiles as Lua 5.1 and (b) that its game-facing structure survived the
 -- decode. The protected input is never read, parsed or executed.
--- Lua 5.1: lua5.1 tests/test_jjs_sonic_static.lua 'dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua'
+-- Lua 5.1: lua5.1 tests/test_jjs_sonic_static.lua 'catalog/Jujutsu Shenanigans - Sonic Moveset.lua'
 local path = assert(arg[1], "pass the recovered Lua file")
 local published = assert(io.open(path, "r")):read("*a")
 local body = assert(published:match("%]%]%s*(.+)$"), "missing provenance header")

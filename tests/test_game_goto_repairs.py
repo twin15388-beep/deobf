@@ -17,11 +17,11 @@ from scripts.repair_wild_horse_goto import repair as repair_wild_horse
 
 ROOT = Path(__file__).resolve().parents[1]
 # Either the name the pipeline produces or the one from a manual decoder run.
-PRISON_CANDIDATES = (ROOT / "local-results/wad-out/Prison Life.decoded.raw.lua",
-                     ROOT / "local-results/wad-out/prisonlife-raw.lua")
+PRISON_CANDIDATES = (ROOT / "work/wad-out/Prison Life.decoded.raw.lua",
+                     ROOT / "work/wad-out/prisonlife-raw.lua")
 PRISON_RAW = next((path for path in PRISON_CANDIDATES if path.is_file()),
                   PRISON_CANDIDATES[0])
-PRISON_PUBLISHED = ROOT / "dobf scripts 1.0/Prison Life - volmaks ESP Freecam.lua"
+PRISON_PUBLISHED = ROOT / "catalog/Prison Life - volmaks ESP Freecam.lua"
 
 
 class GotoRepairTests(unittest.TestCase):
@@ -91,7 +91,7 @@ class GotoRepairTests(unittest.TestCase):
             repair_prison(source + "::L555::\n")
 
     @unittest.skipIf(not PRISON_RAW.is_file(),
-                     "raw decoder output is not in the ignored local-results/")
+                     "raw decoder output is not in the ignored work/")
     def test_prison_life_repair_reproduces_the_published_body(self):
         raw = PRISON_RAW.read_bytes().decode("utf-8")
         published = PRISON_PUBLISHED.read_bytes().partition(b"]]\n\n")[2].decode("utf-8")

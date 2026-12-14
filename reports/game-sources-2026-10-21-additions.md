@@ -7,23 +7,23 @@
 
 | Игра | Файл и статус | Права / ограничения |
 | --- | --- | --- |
-| Grand Piece Online | [Grand Piece Online - Aztup main (src).lua](../dobf%20scripts%201.0/Grand%20Piece%20Online%20-%20Aztup%20main%20%28src%29.lua) — **src** | MIT; Модуль не автономен: sharedRequire, accountData, library, getgc, syn, hookmetamethod и другие части Aztup отсутствуют. |
-| Grand Piece Online | [Grand Piece Online - Aztup Perfect Block (src).lua](../dobf%20scripts%201.0/Grand%20Piece%20Online%20-%20Aztup%20Perfect%20Block%20%28src%29.lua) — **src** | MIT; Нужны sharedRequire Aztup, getgenv, keypress/keyrelease и GPO-анимации из старого набора; модуль импортируется main.lua, но не является самостоятельным хабом. |
-| Ro-Ghoul | [Ro-Ghoul - Aztup module (src).lua](../dobf%20scripts%201.0/Ro-Ghoul%20-%20Aztup%20module%20%28src%29.lua) — **src** | MIT; Полагается на getgc/getconstants для получения динамического RemoteKey и инфраструктуру Aztup; если ключ не получен, исходник вызывает LocalPlayer:Kick. |
-| Project Mugetsu | [Project Mugetsu - Aztup module (src).lua](../dobf%20scripts%201.0/Project%20Mugetsu%20-%20Aztup%20module%20%28src%29.lua) — **src** | MIT; Опасный модуль с манипуляцией dataloss/UpdateKeys и профилем игрока, НЕ рекомендуется запускать на основном аккаунте; исходник содержит закомментированные UI-вызовы. |
-| Deepwoken | [Deepwoken - Aztup Race Changer (src).lua](../dobf%20scripts%201.0/Deepwoken%20-%20Aztup%20Race%20Changer%20%28src%29.lua) — **src** | MIT; Только КОСМЕТИКА, не смена серверной расы. Нужны sharedRequire Aztup, UI misc, ассет rbxassetid://12562484379 и эффекты игры. |
-| Ride a Pet | [Ride a Pet - 0x5A46 Eggs (src).lua](../dobf%20scripts%201.0/Ride%20a%20Pet%20-%200x5A46%20Eggs%20%28src%29.lua) — **src** | Apache-2.0; Apache-2.0; полный лицензионный текст добавлен в reports/licenses. Интерфейс/фон опционально получают произвольный URL изображения, читают/пишут файлы executor. |
-| All Star Tower Defense | [All Star Tower Defense - KarmaPanda (src).lua](../dobf%20scripts%201.0/All%20Star%20Tower%20Defense%20-%20KarmaPanda%20%28src%29.lua) — **src** | author release / attribution requested (no SPDX); Автор README прямо разрешил использовать опубликованный исходник при указании KarmaPanda, но стандартной LICENSE нет; код не выдаётся за MIT. |
-| A Universal Time | [A Universal Time - Hyper Zoro (src).lua](../dobf%20scripts%201.0/A%20Universal%20Time%20-%20Hyper%20Zoro%20%28src%29.lua) — **src** | self-described open source (no SPDX license); Выложено ScriptBlox автором neutral с названием «open source», но формального SPDX/лицензии нет; права на дальнейшее распространение не уточнялись. |
-| RO-Wizard | [RO-Wizard - Magma Hub module (src).lua](../dobf%20scripts%201.0/RO-Wizard%20-%20Magma%20Hub%20module%20%28src%29.lua) — **src** | MIT; Это вкладка Magma Hub, нужны MagmaHub и Btable; телепортация напрямую меняет HumanoidRootPart.CFrame, могут возникнуть откаты/детект. |
-| Pet Simulator X | [Pet Simulator X - Magma Hub module (src).lua](../dobf%20scripts%201.0/Pet%20Simulator%20X%20-%20Magma%20Hub%20module%20%28src%29.lua) — **src** | MIT; Требует MagmaHub/Threads и старую структуру Pet Simulator X; Auto Collect Gifts находит RemoteFunction по общему имени и может обращаться не к тому remote. |
-| Bloodlines | [Bloodlines - Aztup module (src).lua](../dobf%20scripts%201.0/Bloodlines%20-%20Aztup%20module%20%28src%29.lua) — **src** | MIT; Этот модуль Bloodlines привязан к PlaceId 10266164381, не автономен: нужны sharedRequire, library, Utility и другие классы Aztup. |
-| Doors | [Doors - Abysall Lobby (src).lua](../dobf%20scripts%201.0/Doors%20-%20Abysall%20Lobby%20%28src%29.lua) — **src** | MIT; Отдельный модуль Abysall без Loader/Interface; upstream Loader.luau автоматически загружает Components/Analytics.luau и отправляет username/executor/game в сторонний сервис. НЕ запускайте upstream Loader без отдельного аудита. |
-| Doors | [Doors - Abysall Main (src).lua](../dobf%20scripts%201.0/Doors%20-%20Abysall%20Main%20%28src%29.lua) — **src** | MIT; Отдельный модуль Abysall, требует глобальные Abysall.Interface/Environment/ESPLibrary; STX.luau загружается И ИСПОЛНЯЕТСЯ автоматически с изменяемой ветки GitHub main, а DeathFarm только по кнопке. |
+| Grand Piece Online | [Grand Piece Online - Aztup main (src).lua](../catalog/Grand%20Piece%20Online%20-%20Aztup%20main%20%28src%29.lua) — **src** | MIT; Модуль не автономен: sharedRequire, accountData, library, getgc, syn, hookmetamethod и другие части Aztup отсутствуют. |
+| Grand Piece Online | [Grand Piece Online - Aztup Perfect Block (src).lua](../catalog/Grand%20Piece%20Online%20-%20Aztup%20Perfect%20Block%20%28src%29.lua) — **src** | MIT; Нужны sharedRequire Aztup, getgenv, keypress/keyrelease и GPO-анимации из старого набора; модуль импортируется main.lua, но не является самостоятельным хабом. |
+| Ro-Ghoul | [Ro-Ghoul - Aztup module (src).lua](../catalog/Ro-Ghoul%20-%20Aztup%20module%20%28src%29.lua) — **src** | MIT; Полагается на getgc/getconstants для получения динамического RemoteKey и инфраструктуру Aztup; если ключ не получен, исходник вызывает LocalPlayer:Kick. |
+| Project Mugetsu | [Project Mugetsu - Aztup module (src).lua](../catalog/Project%20Mugetsu%20-%20Aztup%20module%20%28src%29.lua) — **src** | MIT; Опасный модуль с манипуляцией dataloss/UpdateKeys и профилем игрока, НЕ рекомендуется запускать на основном аккаунте; исходник содержит закомментированные UI-вызовы. |
+| Deepwoken | [Deepwoken - Aztup Race Changer (src).lua](../catalog/Deepwoken%20-%20Aztup%20Race%20Changer%20%28src%29.lua) — **src** | MIT; Только КОСМЕТИКА, не смена серверной расы. Нужны sharedRequire Aztup, UI misc, ассет rbxassetid://12562484379 и эффекты игры. |
+| Ride a Pet | [Ride a Pet - 0x5A46 Eggs (src).lua](../catalog/Ride%20a%20Pet%20-%200x5A46%20Eggs%20%28src%29.lua) — **src** | Apache-2.0; Apache-2.0; полный лицензионный текст добавлен в reports/licenses. Интерфейс/фон опционально получают произвольный URL изображения, читают/пишут файлы executor. |
+| All Star Tower Defense | [All Star Tower Defense - KarmaPanda (src).lua](../catalog/All%20Star%20Tower%20Defense%20-%20KarmaPanda%20%28src%29.lua) — **src** | author release / attribution requested (no SPDX); Автор README прямо разрешил использовать опубликованный исходник при указании KarmaPanda, но стандартной LICENSE нет; код не выдаётся за MIT. |
+| A Universal Time | [A Universal Time - Hyper Zoro (src).lua](../catalog/A%20Universal%20Time%20-%20Hyper%20Zoro%20%28src%29.lua) — **src** | self-described open source (no SPDX license); Выложено ScriptBlox автором neutral с названием «open source», но формального SPDX/лицензии нет; права на дальнейшее распространение не уточнялись. |
+| RO-Wizard | [RO-Wizard - Magma Hub module (src).lua](../catalog/RO-Wizard%20-%20Magma%20Hub%20module%20%28src%29.lua) — **src** | MIT; Это вкладка Magma Hub, нужны MagmaHub и Btable; телепортация напрямую меняет HumanoidRootPart.CFrame, могут возникнуть откаты/детект. |
+| Pet Simulator X | [Pet Simulator X - Magma Hub module (src).lua](../catalog/Pet%20Simulator%20X%20-%20Magma%20Hub%20module%20%28src%29.lua) — **src** | MIT; Требует MagmaHub/Threads и старую структуру Pet Simulator X; Auto Collect Gifts находит RemoteFunction по общему имени и может обращаться не к тому remote. |
+| Bloodlines | [Bloodlines - Aztup module (src).lua](../catalog/Bloodlines%20-%20Aztup%20module%20%28src%29.lua) — **src** | MIT; Этот модуль Bloodlines привязан к PlaceId 10266164381, не автономен: нужны sharedRequire, library, Utility и другие классы Aztup. |
+| Doors | [Doors - Abysall Lobby (src).lua](../catalog/Doors%20-%20Abysall%20Lobby%20%28src%29.lua) — **src** | MIT; Отдельный модуль Abysall без Loader/Interface; upstream Loader.luau автоматически загружает Components/Analytics.luau и отправляет username/executor/game в сторонний сервис. НЕ запускайте upstream Loader без отдельного аудита. |
+| Doors | [Doors - Abysall Main (src).lua](../catalog/Doors%20-%20Abysall%20Main%20%28src%29.lua) — **src** | MIT; Отдельный модуль Abysall, требует глобальные Abysall.Interface/Environment/ESPLibrary; STX.luau загружается И ИСПОЛНЯЕТСЯ автоматически с изменяемой ветки GitHub main, а DeathFarm только по кнопке. |
 
 ## Функции, параметры и происхождение
 
-### Grand Piece Online — [Grand Piece Online - Aztup main (src).lua](../dobf%20scripts%201.0/Grand%20Piece%20Online%20-%20Aztup%20main%20%28src%29.lua)
+### Grand Piece Online — [Grand Piece Online - Aztup main (src).lua](../catalog/Grand%20Piece%20Online%20-%20Aztup%20main%20%28src%29.lua)
 
 **Источник:** [ModerkaScripts/Aztup-Hub-V3](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/GrandPieceOnline/main.lua)
 `45bcead9541ad13c2adc631c1afaecf8bdfc8ed5`; исходный SHA-256 `03c1e5270797a413a551d99e74d2b552155da9439661b5cd513a0a2ad421a2d3`; тело в опубликованном файле `fa4b8411ea530206a45c58433849828fe5f4beeb234113f9c69ca81f556fc31e`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -43,7 +43,7 @@
 **Изменения копии:**
 - scripts/sanitize_aztup_gpo.py удалил Ban/FireWebhook transport, бан-аналитику, вызовы Send и сбор usedFeatures; блокировка некоторых Skill вызовов сохранена. Сравнение diff: только эти удаления.
 
-### Grand Piece Online — [Grand Piece Online - Aztup Perfect Block (src).lua](../dobf%20scripts%201.0/Grand%20Piece%20Online%20-%20Aztup%20Perfect%20Block%20%28src%29.lua)
+### Grand Piece Online — [Grand Piece Online - Aztup Perfect Block (src).lua](../catalog/Grand%20Piece%20Online%20-%20Aztup%20Perfect%20Block%20%28src%29.lua)
 
 **Источник:** [ModerkaScripts/Aztup-Hub-V3](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/GrandPieceOnline/PerfectBlock.lua)
 `45bcead9541ad13c2adc631c1afaecf8bdfc8ed5`; исходный SHA-256 `b5804fa7724ce78c87121781f428bc512898e13078cf1cf5cd18492427ad227e`; тело в опубликованном файле `b5804fa7724ce78c87121781f428bc512898e13078cf1cf5cd18492427ad227e`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -58,7 +58,7 @@
 - Нужны sharedRequire Aztup, getgenv, keypress/keyrelease и GPO-анимации из старого набора; модуль импортируется main.lua, но не является самостоятельным хабом.
 - Пинг в calculatePingWait(n) фактически не учитывается, maxRange в parry не проверяется; в Roblox не проверено.
 
-### Ro-Ghoul — [Ro-Ghoul - Aztup module (src).lua](../dobf%20scripts%201.0/Ro-Ghoul%20-%20Aztup%20module%20%28src%29.lua)
+### Ro-Ghoul — [Ro-Ghoul - Aztup module (src).lua](../catalog/Ro-Ghoul%20-%20Aztup%20module%20%28src%29.lua)
 
 **Источник:** [ModerkaScripts/Aztup-Hub-V3](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/RoGhoul/main.lua)
 `45bcead9541ad13c2adc631c1afaecf8bdfc8ed5`; исходный SHA-256 `27e3b957f00ba7056c12a6883541a712df487fa9ad26fc07448a1683985b19df`; тело в опубликованном файле `27e3b957f00ba7056c12a6883541a712df487fa9ad26fc07448a1683985b19df`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -74,7 +74,7 @@
 - Полагается на getgc/getconstants для получения динамического RemoteKey и инфраструктуру Aztup; если ключ не получен, исходник вызывает LocalPlayer:Kick.
 - Включён старый UI и dataloss-опции; перед использованием анализируйте ограничения сохранений. В Roblox не проверено.
 
-### Project Mugetsu — [Project Mugetsu - Aztup module (src).lua](../dobf%20scripts%201.0/Project%20Mugetsu%20-%20Aztup%20module%20%28src%29.lua)
+### Project Mugetsu — [Project Mugetsu - Aztup module (src).lua](../catalog/Project%20Mugetsu%20-%20Aztup%20module%20%28src%29.lua)
 
 **Источник:** [ModerkaScripts/Aztup-Hub-V3](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/ProjectMugetsu.lua)
 `45bcead9541ad13c2adc631c1afaecf8bdfc8ed5`; исходный SHA-256 `cfb2dd642faf7d388f6bed1195fe5d37a69eeb77ed3b7cc06d956d9ed106fbb3`; тело в опубликованном файле `cfb2dd642faf7d388f6bed1195fe5d37a69eeb77ed3b7cc06d956d9ed106fbb3`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -90,7 +90,7 @@
 - Опасный модуль с манипуляцией dataloss/UpdateKeys и профилем игрока, НЕ рекомендуется запускать на основном аккаунте; исходник содержит закомментированные UI-вызовы.
 - Требует библиотеку Aztup и game.PlaceId из набора GAME_PLACE_IDS; в Roblox не проверено.
 
-### Deepwoken — [Deepwoken - Aztup Race Changer (src).lua](../dobf%20scripts%201.0/Deepwoken%20-%20Aztup%20Race%20Changer%20%28src%29.lua)
+### Deepwoken — [Deepwoken - Aztup Race Changer (src).lua](../catalog/Deepwoken%20-%20Aztup%20Race%20Changer%20%28src%29.lua)
 
 **Источник:** [ModerkaScripts/Aztup-Hub-V3](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/DeepWokenRaceChanger.lua)
 `45bcead9541ad13c2adc631c1afaecf8bdfc8ed5`; исходный SHA-256 `489a70d4e37e343e4875debdd43bd74b1f4c2cf1f2326f1d47935c6df6708081`; тело в опубликованном файле `489a70d4e37e343e4875debdd43bd74b1f4c2cf1f2326f1d47935c6df6708081`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -105,7 +105,7 @@
 - Только КОСМЕТИКА, не смена серверной расы. Нужны sharedRequire Aztup, UI misc, ассет rbxassetid://12562484379 и эффекты игры.
 - Некоторые части аватара могут называться иначе; в Roblox не проверено.
 
-### Ride a Pet — [Ride a Pet - 0x5A46 Eggs (src).lua](../dobf%20scripts%201.0/Ride%20a%20Pet%20-%200x5A46%20Eggs%20%28src%29.lua)
+### Ride a Pet — [Ride a Pet - 0x5A46 Eggs (src).lua](../catalog/Ride%20a%20Pet%20-%200x5A46%20Eggs%20%28src%29.lua)
 
 **Источник:** [0x5448OIOI/0x5A46-Ride-A-Pet](https://github.com/0x5448OIOI/0x5A46-Ride-A-Pet/blob/391c3853e944a64fda47744f5a17a79784d8f0b2/Code)
 `391c3853e944a64fda47744f5a17a79784d8f0b2`; исходный SHA-256 `7d28ac24652e010113b1f295f2a5c081c8df00f90161c9eb19f5269ef72fb6bd`; тело в опубликованном файле `7d28ac24652e010113b1f295f2a5c081c8df00f90161c9eb19f5269ef72fb6bd`. Лицензия/разрешение: **Apache-2.0**. Это `src`, не восстановление из защиты.
@@ -121,7 +121,7 @@
 - Apache-2.0; полный лицензионный текст добавлен в reports/licenses. Интерфейс/фон опционально получают произвольный URL изображения, читают/пишут файлы executor.
 - Работа зависит от RenderedEggs/EggSpawns и API fireproximityprompt/getcustomasset; авторская проверка сервера не подтверждена локально. Сеть в Roblox не проверялась.
 
-### All Star Tower Defense — [All Star Tower Defense - KarmaPanda (src).lua](../dobf%20scripts%201.0/All%20Star%20Tower%20Defense%20-%20KarmaPanda%20%28src%29.lua)
+### All Star Tower Defense — [All Star Tower Defense - KarmaPanda (src).lua](../catalog/All%20Star%20Tower%20Defense%20-%20KarmaPanda%20%28src%29.lua)
 
 **Источник:** [KarmaPanda/Roblox](https://github.com/KarmaPanda/Roblox/blob/1e2656974551c234c8296f3761c3a133177fcf8c/astd.lua)
 `1e2656974551c234c8296f3761c3a133177fcf8c`; исходный SHA-256 `bf863c3c3538c8d91d2138c02eafb60f855c79be2ef4af8ad329cd4475bbdeb6`; тело в опубликованном файле `bf863c3c3538c8d91d2138c02eafb60f855c79be2ef4af8ad329cd4475bbdeb6`. Лицензия/разрешение: **author release / attribution requested (no SPDX)**. Это `src`, не восстановление из защиты.
@@ -137,7 +137,7 @@
 - Автор README прямо разрешил использовать опубликованный исходник при указании KarmaPanda, но стандартной LICENSE нет; код не выдаётся за MIT.
 - Хаб снят с поддержки автором; не гарантируется работа. При исполнении загружает Rayfield с GitHub main; при включении auto_execute обращается к api.irisapp.ca и повторно загружает себя. Опциональные GUI и user-configured webhook, хранилище макросов; в Roblox не проверено.
 
-### A Universal Time — [A Universal Time - Hyper Zoro (src).lua](../dobf%20scripts%201.0/A%20Universal%20Time%20-%20Hyper%20Zoro%20%28src%29.lua)
+### A Universal Time — [A Universal Time - Hyper Zoro (src).lua](../catalog/A%20Universal%20Time%20-%20Hyper%20Zoro%20%28src%29.lua)
 
 **Источник:** [ScriptBlox View Raw](https://scriptblox.com/raw/JUJUTSU-KAISEN-A-Universal-Time-3.8-Universl-OP-uto-scend-20583)
 `View Raw 2026-10-21`; исходный SHA-256 `3a64589ff6c8e472624b1f19db944d16e5ec9c9436c38f602901bbe830e7c96e`; тело в опубликованном файле `3a64589ff6c8e472624b1f19db944d16e5ec9c9436c38f602901bbe830e7c96e`. Лицензия/разрешение: **self-described open source (no SPDX license)**. Это `src`, не восстановление из защиты.
@@ -152,7 +152,7 @@
 - Выложено ScriptBlox автором neutral с названием «open source», но формального SPDX/лицензии нет; права на дальнейшее распространение не уточнялись.
 - Историческая версия 2024 года и только режим тренировки; без ограничения частоты шлёт три InvokeServer на Heartbeat (потенциальный троттлинг/кик). Roblox не проверено.
 
-### RO-Wizard — [RO-Wizard - Magma Hub module (src).lua](../dobf%20scripts%201.0/RO-Wizard%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### RO-Wizard — [RO-Wizard - Magma Hub module (src).lua](../catalog/RO-Wizard%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Источник:** [Commandcracker/Magma-Hub](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/1111920082.lua)
 `5d7e2f84de039e65f909b50c3533b199fff9e9fd`; исходный SHA-256 `ab4310d15d3c72a726f379ea2017a7136b4aa33884ffe920a6cb5078a946f012`; тело в опубликованном файле `ab4310d15d3c72a726f379ea2017a7136b4aa33884ffe920a6cb5078a946f012`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -167,7 +167,7 @@
 - Это вкладка Magma Hub, нужны MagmaHub и Btable; телепортация напрямую меняет HumanoidRootPart.CFrame, могут возникнуть откаты/детект.
 - Игра может изменить имена объектов или проверять позицию на сервере; в Roblox не проверено.
 
-### Pet Simulator X — [Pet Simulator X - Magma Hub module (src).lua](../dobf%20scripts%201.0/Pet%20Simulator%20X%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Pet Simulator X — [Pet Simulator X - Magma Hub module (src).lua](../catalog/Pet%20Simulator%20X%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Источник:** [Commandcracker/Magma-Hub](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/2316994223.lua)
 `5d7e2f84de039e65f909b50c3533b199fff9e9fd`; исходный SHA-256 `1467665e670ab3c57b5721b15ab069beb961bdaf411093fd131808a477c0c609`; тело в опубликованном файле `1467665e670ab3c57b5721b15ab069beb961bdaf411093fd131808a477c0c609`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -182,7 +182,7 @@
 - Требует MagmaHub/Threads и старую структуру Pet Simulator X; Auto Collect Gifts находит RemoteFunction по общему имени и может обращаться не к тому remote.
 - Если монет нет, обращение к Coin:GetChildren() в AutoFarm может упасть; в Roblox не проверено.
 
-### Bloodlines — [Bloodlines - Aztup module (src).lua](../dobf%20scripts%201.0/Bloodlines%20-%20Aztup%20module%20%28src%29.lua)
+### Bloodlines — [Bloodlines - Aztup module (src).lua](../catalog/Bloodlines%20-%20Aztup%20module%20%28src%29.lua)
 
 **Источник:** [ModerkaScripts/Aztup-Hub-V3](https://github.com/ModerkaScripts/Aztup-Hub-V3/blob/45bcead9541ad13c2adc631c1afaecf8bdfc8ed5/files/games/Bloodlines.lua)
 `45bcead9541ad13c2adc631c1afaecf8bdfc8ed5`; исходный SHA-256 `bf254aae3c687d771dcc69184f8c067add64e695dabd78e4eb859010411621a5`; тело в опубликованном файле `bf254aae3c687d771dcc69184f8c067add64e695dabd78e4eb859010411621a5`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -200,7 +200,7 @@
 - При исполнении автоматически скачивает два mp3 с aztupscripts.xyz и записывает файлы через executor; функция поиска грозы посылает запросы к games.roblox.com, требует syn.request. Исходный Aztup runtime отдельно использует аналитику.
 - В Roblox не проверено; серверная проверка DataEvent PickUp/ServerTeleport неизвестна.
 
-### Doors — [Doors - Abysall Lobby (src).lua](../dobf%20scripts%201.0/Doors%20-%20Abysall%20Lobby%20%28src%29.lua)
+### Doors — [Doors - Abysall Lobby (src).lua](../catalog/Doors%20-%20Abysall%20Lobby%20%28src%29.lua)
 
 **Источник:** [bocaj111004/Abysall](https://github.com/bocaj111004/Abysall/blob/66d4192d00d9b824a304b654bc2d2eb89c3b372b/Games/Doors/Lobby.luau)
 `66d4192d00d9b824a304b654bc2d2eb89c3b372b`; исходный SHA-256 `cdeeb00e48765a600c6b037c44b7cdb8fd78c9d434ca04f62758e85571518739`; тело в опубликованном файле `cdeeb00e48765a600c6b037c44b7cdb8fd78c9d434ca04f62758e85571518739`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.
@@ -215,7 +215,7 @@
 - Отдельный модуль Abysall без Loader/Interface; upstream Loader.luau автоматически загружает Components/Analytics.luau и отправляет username/executor/game в сторонний сервис. НЕ запускайте upstream Loader без отдельного аудита.
 - Не тестировалось в Roblox; команды лифтов и купонов могут измениться.
 
-### Doors — [Doors - Abysall Main (src).lua](../dobf%20scripts%201.0/Doors%20-%20Abysall%20Main%20%28src%29.lua)
+### Doors — [Doors - Abysall Main (src).lua](../catalog/Doors%20-%20Abysall%20Main%20%28src%29.lua)
 
 **Источник:** [bocaj111004/Abysall](https://github.com/bocaj111004/Abysall/blob/66d4192d00d9b824a304b654bc2d2eb89c3b372b/Games/Doors/Main.luau)
 `66d4192d00d9b824a304b654bc2d2eb89c3b372b`; исходный SHA-256 `c54a3d40029b73ee592fb59d1dc7466e4760bbed8cad2faf103fb8d08f5f65ce`; тело в опубликованном файле `c54a3d40029b73ee592fb59d1dc7466e4760bbed8cad2faf103fb8d08f5f65ce`. Лицензия/разрешение: **MIT**. Это `src`, не восстановление из защиты.

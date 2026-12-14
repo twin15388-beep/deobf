@@ -43,10 +43,10 @@ class GameSourceInventoryTests(unittest.TestCase):
         self.assertEqual(sum(item["status"] == "deobfuscated" for item in items), 2)
         self.assertEqual(len(report["unresolved"]), 12)
         self.assertEqual(set(GAME_MARKERS), {
-            item["published_path"].removeprefix("dobf scripts 1.0/") for item in items
+            item["published_path"].removeprefix("catalog/") for item in items
         })
         for item in items:
-            name = item["published_path"].removeprefix("dobf scripts 1.0/")
+            name = item["published_path"].removeprefix("catalog/")
             with self.subTest(name=name):
                 text = (ROOT / item["published_path"]).read_text(encoding="utf-8")
                 body = text.partition("]]\n\n")[2]
@@ -66,21 +66,21 @@ class GameSourceInventoryTests(unittest.TestCase):
                 self.assertFalse(item["roblox_tested"])
                 self.assertTrue(item["limitations"])
                 self.assertNotIn("pastefy.app", body.lower())
-        hotline = (ROOT / "dobf scripts 1.0/Bloxstrike - Hotline UI.lua").read_text()
+        hotline = (ROOT / "catalog/Bloxstrike - Hotline UI.lua").read_text()
         self.assertNotIn("HttpGet(", hotline.partition("]]\n\n")[2])
         self.assertNotIn("loadstring(", hotline.partition("]]\n\n")[2])
 
     def test_verifier_rejects_src_mislabel_and_restored_telemetry(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            results = root / "dobf scripts 1.0"
+            results = root / "catalog"
             results.mkdir()
             name = "Bloxstrike - Hotline UI.lua"
             output = results / name
             data = "--[[\nMIT License\n]]\n\nlocal team = 'Terrorists'\n"
             output.write_text(data)
             artifact = {
-                "published_path": f"dobf scripts 1.0/{name}",
+                "published_path": f"catalog/{name}",
                 "status": "deobfuscated",
                 "bytes": len(data.encode()),
                 "sha256": hashlib.sha256(data.encode()).hexdigest(),
@@ -220,7 +220,7 @@ class AdditionalGameSourceTests(unittest.TestCase):
     def test_verifier_catches_added_source_body_tampering_even_with_rehashed_file(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            results = root / "dobf scripts 1.0"
+            results = root / "catalog"
             results.mkdir()
             name = "Specific Game - example (src).lua"
             header = "--[[\nNOT DEOBFUSCATED\nMIT License\nSource SHA-256: " + "0" * 64 + "\n]]\n\n"
@@ -228,7 +228,7 @@ class AdditionalGameSourceTests(unittest.TestCase):
             data = (header + body).encode()
             file = results / name
             file.write_bytes(data)
-            artifact = {"published_path": f"dobf scripts 1.0/{name}", "status": "src",
+            artifact = {"published_path": f"catalog/{name}", "status": "src",
                         "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
                         "source_body_sha256": hashlib.sha256(body.encode()).hexdigest(),
                         "source": {"sha256": "0" * 64, "license": "MIT"},

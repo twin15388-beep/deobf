@@ -3,7 +3,7 @@
   "scope": "Three more WeAreDevs/WAD-protected game scripts recovered from MIT-licensed pinned commits; no new (src), no Pastefy, no script retrieval through APIs",
   "artifacts": [
     {
-      "published_path": "dobf scripts 1.0/Slap Battles - Tryhard AI Demo.lua",
+      "published_path": "catalog/Slap Battles - Tryhard AI Demo.lua",
       "game": "Slap Battles",
       "variant": "Tryhard AI Demo (celerity)",
       "status": "deobfuscated",
@@ -155,7 +155,7 @@
       }
     },
     {
-      "published_path": "dobf scripts 1.0/Prison Life - volmaks ESP Freecam.lua",
+      "published_path": "catalog/Prison Life - volmaks ESP Freecam.lua",
       "game": "Prison Life",
       "variant": "volmaks ESP + Freecam",
       "status": "deobfuscated",
@@ -331,7 +331,7 @@
       }
     },
     {
-      "published_path": "dobf scripts 1.0/Work at a Pizza Place - Order4.lua",
+      "published_path": "catalog/Work at a Pizza Place - Order4.lua",
       "game": "Work at a Pizza Place",
       "variant": "Order4 (volmaks)",
       "status": "deobfuscated",

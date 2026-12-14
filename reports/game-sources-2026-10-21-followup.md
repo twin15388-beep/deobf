@@ -1,6 +1,6 @@
 # Ещё 15 игровых Luau: 7 статических восстановлений + 8 MIT-исходников — 21 октября 2026
 
-Вместе с предыдущими 40 файлами в `dobf scripts 1.0/` теперь **55** игровых Lua. **`(src)` = открытый исходник, НЕ деобфускация**. Все остальные семь получены из защищённых оригиналов. Результат в Roblox **не запускался** и серверные эффекты не доказаны. Синтаксис всех новых файлов проверен через `luau-compile --null`; это не гарантирует работу игры или безопасность загружаемых сторонних библиотек.
+Вместе с предыдущими 40 файлами в `catalog/` теперь **55** игровых Lua. **`(src)` = открытый исходник, НЕ деобфускация**. Все остальные семь получены из защищённых оригиналов. Результат в Roblox **не запускался** и серверные эффекты не доказаны. Синтаксис всех новых файлов проверен через `luau-compile --null`; это не гарантирует работу игры или безопасность загружаемых сторонних библиотек.
 
 ## Что именно было восстановлено
 
@@ -12,7 +12,7 @@
 
 ## Файлы, функции/параметры и ограничения
 
-### Gakuran — [Dep Hub](../dobf%20scripts%201.0/Gakuran%20-%20Dep%20Hub.lua)
+### Gakuran — [Dep Hub](../catalog/Gakuran%20-%20Dep%20Hub.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/DogFireBattle/gakuran/blob/17bfd85455075a0908dd64c28a09505f2a98db6f/gakuranscript.lua) — `DogFireBattle/gakuran@17bfd85455075a0908dd64c28a09505f2a98db6f` (`MIT`).
 **SHA-256 input:** `fb9490f58ebec4081a379d0287d3d9985a09bd4ed0f01bf1fab9632d921533a0`; **SHA-256 опубликованного файла:** `73b17e12311aa8c65f89870ecae41aacdaf290a435129aa4a4b0a342b5155c1b`.
@@ -31,7 +31,7 @@
 - Hydra Lib загружается и исполняется при старте с изменяемого GitHub main; readfile нужен только для MIDI; gameplay и удалённая библиотека в Roblox не тестировались.
 - Статическая распаковка WeAreDevs/Prometheus и компиляция не доказывают поведенческую эквивалентность.
 
-### SCP-3008 — [Sealient UI](../dobf%20scripts%201.0/SCP-3008%20-%20Sealient%20UI.lua)
+### SCP-3008 — [Sealient UI](../catalog/SCP-3008%20-%20Sealient%20UI.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/Sealient/Sealients-Roblox-Scripts/blob/ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967/Sealient%27s%203008%20UI.lua) — `Sealient/Sealients-Roblox-Scripts@ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967` (`MIT`).
 **SHA-256 input:** `2add113c086034788b03f4d67e494d91b60b5398977b0fb74818ef0a537fcb1f`; **SHA-256 опубликованного файла:** `9ad5ebed2d8f165311ea6ba3258d906de17a8c93fab0adcdc351f4b1c6b1ef5e`.
@@ -48,7 +48,7 @@
 - Нет проверки PlaceId; нужны GameObjects.Physical.Employees и floor.Items. Локальный ESP/телепорт не гарантия серверного эффекта; Roblox не тестировался.
 - Это вариант с Fluent UI, не совпадающий с двумя вариантами Abyssal в той же коллекции.
 
-### SCP-3008 — [Abyssal Luminx](../dobf%20scripts%201.0/SCP-3008%20-%20Abyssal%20Luminx.lua)
+### SCP-3008 — [Abyssal Luminx](../catalog/SCP-3008%20-%20Abyssal%20Luminx.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/Sealient/Sealients-Roblox-Scripts/blob/ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967/3008-%20UPDATED/3008%20%28new%29.lua) — `Sealient/Sealients-Roblox-Scripts@ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967` (`MIT`).
 **SHA-256 input:** `f9d194286f131534198665e7718ed97ac1c91dbaff083f3870e643b1715f425c`; **SHA-256 опубликованного файла:** `03e9c9ddc83dab9d30a6470c3723423b7a91edb57dbc02fb06ae6fb33bcdbf70`.
@@ -64,7 +64,7 @@
 - В самом начале исполняет внешнюю Sealient/LuminxUI.lua с изменяемой ветки main; не проверялась. Кнопки «God Mode» и «Auto Rejoin on Kick» не подтверждены как серверные механики.
 - Нет проверки PlaceId; используются конкретные GameObjects.Physical.Map/Items/Employees. Не тестировано в Roblox; только статическая компиляция.
 
-### SCP-3008 — [Abyssal Redux](../dobf%20scripts%201.0/SCP-3008%20-%20Abyssal%20Redux.lua)
+### SCP-3008 — [Abyssal Redux](../catalog/SCP-3008%20-%20Abyssal%20Redux.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/Sealient/Sealients-Roblox-Scripts/blob/ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967/3008-%20UPDATED/3008.lua) — `Sealient/Sealients-Roblox-Scripts@ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967` (`MIT`).
 **SHA-256 input:** `20bf0fca34b40ab629b93551187212217ab3e456982ee7cae1b1919af152f925`; **SHA-256 опубликованного файла:** `fdbbe652856fb93a436f1f0ec01868604caae31da06bd66209538aca3ac4c0e0`.
@@ -81,7 +81,7 @@
 - При запуске исполняет удалённую ReduxV2 UI с ветки main; без UI и Drawing не автономен. Серверный эффект телепорта не проверен.
 - Нет проверки PlaceId и теста в Roblox. В старом интерфейсе присутствуют просьбы о поддержке автора; они не являются игровой механикой.
 
-### Piggy — [Sealient UI](../dobf%20scripts%201.0/Piggy%20-%20Sealient%20UI.lua)
+### Piggy — [Sealient UI](../catalog/Piggy%20-%20Sealient%20UI.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/Sealient/Sealients-Roblox-Scripts/blob/ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967/Piggy/Sealient%27s%20Piggy%20UI.lua) — `Sealient/Sealients-Roblox-Scripts@ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967` (`MIT`).
 **SHA-256 input:** `dac295e7e7f0b5a389a00913a52c632c5b47d0770ef6a168a69a2d41274ba1d0`; **SHA-256 опубликованного файла:** `21a4c2c72ea45f05df95a4f68afc2b5c2d3baa8afd0116c4cf2fbaaceeed1a94`.
@@ -97,7 +97,7 @@
 - При запуске загружает Fluent и два аддона с изменяемых внешних URL; кнопка Check for Updates при подтверждении скачивает и исполняет новый Piggy UI.
 - Нет проверки PlaceId; ItemFolder/Piggy модель могут отличаться по главам. В Roblox не проверено; UI/Highlight локальные.
 
-### Demonology — [Luminx Ghost ESP](../dobf%20scripts%201.0/Demonology%20-%20Luminx%20Ghost%20ESP.lua)
+### Demonology — [Luminx Ghost ESP](../catalog/Demonology%20-%20Luminx%20Ghost%20ESP.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/Sealient/Sealients-Roblox-Scripts/blob/ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967/Demonology/Demonology.lua) — `Sealient/Sealients-Roblox-Scripts@ac50da1fb3f21e357bd4f52d4f9b7203b6d0b967` (`MIT`).
 **SHA-256 input:** `30756c399b77accb1c4762b65b6796506ae526bb301af40e59f0bf66097f3b56`; **SHA-256 опубликованного файла:** `c53975c9a0993e2743a666dd2c13fa651a3fd9bf88f870a6c762fe7ea3a723f7`.
@@ -115,7 +115,7 @@
 - Локальные имена и комментарии исходника утрачены; R/U и значение value4 — реконструкция. При старте исполняет Sealient/LuminxUI.lua с изменяемой ветки GitHub.
 - Нет подтверждённого механизма определения типа призрака или автоматической охоты; обнаружены визуализация, цели камеры, fullbright/noclip. Не выдавать этот UI за полный Demonology-автофарм.
 
-### Prison Life — [Vex Hub](../dobf%20scripts%201.0/Prison%20Life%20-%20Vex%20Hub.lua)
+### Prison Life — [Vex Hub](../catalog/Prison%20Life%20-%20Vex%20Hub.lua)
 
 **Статус:** статически раскрытый защищённый Lua; не проверен в Roblox. [Исходный input](https://github.com/0x100C/Roblox-Scripts/blob/97fa45e403a00a3d7d1a06c4271e0a787269dd33/Obsfucate/Prison-Life%28Half-Broken%29.lua) — `0x100C/Roblox-Scripts@97fa45e403a00a3d7d1a06c4271e0a787269dd33` (`MIT`).
 **SHA-256 input:** `dd8a5a7502a263969db9031bfb3a99389d722c9921dc5a678d9979e131962bea`; **SHA-256 опубликованного файла:** `f7a7f2f6bbdc1e889482153a38fd720ed73bcda548a9e06d50fc6d6c3d964b0a`.
@@ -132,7 +132,7 @@
 - При запуске исполняет изменяемую WindUI GitHub releases/latest, а ветки UI могут требовать API executor; Roblox не тестировался.
 - MIT относится к репозиторию 0x100C, в окне исходника указаны два соавтора .interception. & s0ulz.lua; атрибуция сохранена.
 
-### Retail Tycoon 2 — [Magma Hub module](../dobf%20scripts%201.0/Retail%20Tycoon%202%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Retail Tycoon 2 — [Magma Hub module](../catalog/Retail%20Tycoon%202%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/2092410051.lua) — `Commandcracker/Magma-Hub@5d7e2f84de039e65f909b50c3533b199fff9e9fd` (`MIT`).
 **SHA-256 input:** `644c75028acd6ae338aaafb59f1651be2717ff4eb1c80bc6f345cc44b3a3e1a7`; **SHA-256 опубликованного файла:** `427ff54d9c2553b971da79bd82365a70898323b16ebbd8d5597e68e983668368`.
@@ -148,7 +148,7 @@
 - Модуль не автономен: нужны глобальные MagmaHub, Threads и его UI; main.lua хаба сам подгружает game-файлы из сети, здесь не включён.
 - GetLoadingDock/GetPlot зависят от старой геометрии и getrenv()._G.Data; серверные покупки/цвет не подтверждены на текущей игре. Roblox не тестировался.
 
-### Super Power Training Simulator — [Magma Hub module](../dobf%20scripts%201.0/Super%20Power%20Training%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Super Power Training Simulator — [Magma Hub module](../catalog/Super%20Power%20Training%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/767752328.lua) — `Commandcracker/Magma-Hub@5d7e2f84de039e65f909b50c3533b199fff9e9fd` (`MIT`).
 **SHA-256 input:** `3838627aee214247117562f6db6ec85828c4f15d446e09345234e25d6445a647`; **SHA-256 опубликованного файла:** `497c8c882d920c8f889b69ec95979aa5ec8c4f891e48860cefc0cf272cb9b4b6`.
@@ -163,7 +163,7 @@
 - Модуль требует MagmaHub/Threads, без загрузчика не автономен. RemoteEvent может ограничивать частоту, игровой API изменился с публикации Magma в 2023.
 - UniverseId 767752328, RootPlace 2202352383 по games.json; настройки и выполнение в Roblox не проверены.
 
-### Prison Life — [Magma Hub module](../dobf%20scripts%201.0/Prison%20Life%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Prison Life — [Magma Hub module](../catalog/Prison%20Life%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/73885730.lua) — `Commandcracker/Magma-Hub@5d7e2f84de039e65f909b50c3533b199fff9e9fd` (`MIT`).
 **SHA-256 input:** `2523d56b9cda3aa2dbd533b9b3544592a4f164e65cb93982d7489ce65481909f`; **SHA-256 опубликованного файла:** `b6c59fd22765065c94722938ca60bd0bcf5c01756d7c40492b099b4f99a572ab`.
@@ -180,7 +180,7 @@
 - Spawn Guns включенным циклом зануляет Health и пытается loadchar:InvokeServer; это может убить персонажа/потерять текущую позицию.
 - Старые remotes workspace.Remote/ReloadEvent и команды могут не работать сегодня. Roblox не тестировался.
 
-### Vehicle Simulator — [Magma Hub module](../dobf%20scripts%201.0/Vehicle%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Vehicle Simulator — [Magma Hub module](../catalog/Vehicle%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/81762198.lua) — `Commandcracker/Magma-Hub@5d7e2f84de039e65f909b50c3533b199fff9e9fd` (`MIT`).
 **SHA-256 input:** `cf04e248e6b2252d35274731c4fbb94eb277221dd1b915129da86533cf5b6d36`; **SHA-256 опубликованного файла:** `1e228a2d3e1bbe5c9db6ab6404a2d719514869ec0c4e18bda3ce0a25c1e6093d`.
@@ -196,7 +196,7 @@
 - Требует оболочку MagmaHub/Threads; локальные настройки машины и UserId могут быть read-only и не влиять на сервер.
 - Кнопка Give All Perks присваивает LocalPlayer.UserId = 1099580: вероятный runtime error; не считать рабочей выдачей перков. Roblox не тестировался.
 
-### Magnet Simulator — [Magma Hub module](../dobf%20scripts%201.0/Magnet%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Magnet Simulator — [Magma Hub module](../catalog/Magnet%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/1237829262.lua) — `Commandcracker/Magma-Hub@5d7e2f84de039e65f909b50c3533b199fff9e9fd` (`MIT`).
 **SHA-256 input:** `00cc584e0dcea3922267685aa43e5fe443a48d7d30862f48bf80df815a2fc193`; **SHA-256 опубликованного файла:** `22773a8f984f4a17c640be009877dea24ffd6ceaa7f1b8d82ad4e774888e381f`.
@@ -211,7 +211,7 @@
 - Требует MagmaHub/Threads, firetouchinterest у executor либо локальное изменение CFrame кассы. Жёстко заданное значение и инструмент Lucky Long Tri-Magnet в requestGrab могут устареть.
 - UniverseId 1237829262, RootPlace 3486025575. Не проверено в Roblox.
 
-### Dashing Simulator — [Magma Hub module](../dobf%20scripts%201.0/Dashing%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
+### Dashing Simulator — [Magma Hub module](../catalog/Dashing%20Simulator%20-%20Magma%20Hub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Commandcracker/Magma-Hub/blob/5d7e2f84de039e65f909b50c3533b199fff9e9fd/games/962480973.lua) — `Commandcracker/Magma-Hub@5d7e2f84de039e65f909b50c3533b199fff9e9fd` (`MIT`).
 **SHA-256 input:** `c63f8514b1625f5fd6730ae283e0a36504cbcf153a8ec591c31118592db01424`; **SHA-256 опубликованного файла:** `4f22aec20b512a6b2fc6291b5c92630ab0042b0c969c30adebce6745ef3bf5b9`.
@@ -227,7 +227,7 @@
 - Не автономен: MagmaHub/Threads, данные старого игры и серверные ограничения неизвестны. Бесконечные циклы с wait() могут флудить remotes.
 - UniverseId 962480973, RootPlace 2673595672. Roblox не тестировался.
 
-### Anime Origins — [Ultimate tower-defense](../dobf%20scripts%201.0/Anime%20Origins%20-%20Ultimate%20%28src%29.lua)
+### Anime Origins — [Ultimate tower-defense](../catalog/Anime%20Origins%20-%20Ultimate%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/Truyem/Anime-Origins/blob/a8bb98346af9a6446c46de1b8d24fcb2896e3329/AnimeOriginsUltimate.lua) — `Truyem/Anime-Origins@a8bb98346af9a6446c46de1b8d24fcb2896e3329` (`MIT`).
 **SHA-256 input:** `b9dd7bf5f19e4d3179540dd87913b0c968ca8300a6322ab87511a1bced97f809`; **SHA-256 опубликованного файла:** `9f2b73bf7910d2cf5af869ae04ce7713e9d12478b0a5577180d65249087b0002`.
@@ -244,7 +244,7 @@
 - Опциональные WebhookUrl и Macro Share отправляют выбранные данные во внешние Discord/Netlify; по умолчанию URL пустой и Webhook*Enabled=false, но конфигурация может сохраняться. Кнопка FakeVisual явно скачивает и исполняет зашифрованный kocogi.lua с truyem789.site — не нажимать без аудита.
 - При старте может загружаться изменяемый Fluent; использует thumbnails.roblox.com для иконки. Никакие внешние загрузки/POST не выполнялись здесь; Roblox не тестировался.
 
-### SCP-096 — [MaddHub module](../dobf%20scripts%201.0/SCP-096%20-%20MaddHub%20module%20%28src%29.lua)
+### SCP-096 — [MaddHub module](../catalog/SCP-096%20-%20MaddHub%20module%20%28src%29.lua)
 
 **Статус:** открытый MIT-исходник `src`, НЕ деобфускация. [Исходный input](https://github.com/MaddHub-Official/MaddHub/blob/2109e33d3d0f6cdd0a187eede1fc56af17630852/Games/096%20%5BSCP%5D/script.lua) — `MaddHub-Official/MaddHub@2109e33d3d0f6cdd0a187eede1fc56af17630852` (`MIT`).
 **SHA-256 input:** `4801dfd84fd2c3d853629b9f41f82ce8eca97ee34dc998116b8299b86e12fb4b`; **SHA-256 опубликованного файла:** `9ab66fae1ebfbbe5fc6fe93913007d1d85e8a51aa18a9887e89cdceba716b9b4`.

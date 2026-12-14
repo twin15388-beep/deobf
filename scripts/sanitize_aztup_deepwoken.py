@@ -7,7 +7,7 @@ webhooks, and still requires the original hub and executor. Never runs the input
 
     python -m scripts.sanitize_aztup_deepwoken \
       /path/to/Aztup-Hub-V3/files/games/DeepWoken.lua \
-      'dobf scripts 1.0/Deepwoken - Aztup main (src).lua'
+      'catalog/Deepwoken - Aztup main (src).lua'
 """
 
 from __future__ import annotations

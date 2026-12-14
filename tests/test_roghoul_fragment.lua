@@ -1,5 +1,5 @@
 -- Isolated smoke test for Ro-Ghoul selected quest bytecode, not a Roblox test.
--- Usage: lua5.1 tests/test_roghoul_fragment.lua 'dobf scripts 1.0/Ro-Ghoul - Yoshimura Quest (partial).lua'
+-- Usage: lua5.1 tests/test_roghoul_fragment.lua 'catalog/Ro-Ghoul - Yoshimura Quest (partial).lua'
 local file = assert(arg[1])
 local calls = { task = 0, cash = 0, moved = 0, waits = {} }
 local pos = {}

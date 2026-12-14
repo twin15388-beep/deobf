@@ -1,6 +1,6 @@
 # Проход 3: новые инструменты, 359 защищённых входов и проверка «функциональность, а не UI» — 25 октября 2026
 
-Продолжение [второго прохода](game-sweep-2026-10-28.md). Задача была двойная: найти новые инструменты деобфускации и **не выдавать за восстановление то, где выжил только интерфейс**. Каталог [`dobf scripts 1.0/`](../dobf%20scripts%201.0/README.md) **не менялся: 67 = 32 + 35 `(src)`**. Ни у одного входа нет лицензии, разрешающей перераспространение; Pastefy/API выдачи не использовались, Roblox не запускался.
+Продолжение [второго прохода](game-sweep-2026-10-28.md). Задача была двойная: найти новые инструменты деобфускации и **не выдавать за восстановление то, где выжил только интерфейс**. Каталог [`catalog/`](../catalog/README.md) **не менялся: 67 = 32 + 35 `(src)`**. Ни у одного входа нет лицензии, разрешающей перераспространение; Pastefy/API выдачи не использовались, Roblox не запускался.
 
 ## Главное: замечание про «UI вместо функциональности» подтвердилось на VolleyBomb
 
@@ -11,7 +11,7 @@
 | Вход | VolleyBomb (`luraph` 14.9), из свежих клонов |
 | Инструмент | [`caomod2077/Deobfuscator-Luraph-V15`](https://github.com/caomod2077/Deobfuscator-Luraph-V15) (MIT), детект `luraph_v14` **1.00** |
 | Полный devirt | **отвергнут самим инструментом** — «still Luraph VM/bootstrap scaffolding» |
-| Результат | `local-results/out/volleybomb.lua`, 296 строк; `luau-compile --text` **OK**, Lua 5.1 `loadfile` **OK** |
+| Результат | `work/out/volleybomb.lua`, 296 строк; `luau-compile --text` **OK**, Lua 5.1 `loadfile` **OK** |
 | Что внутри | Fluent-окно «Volley Bomb» (автор «TORA ISME»), 4 обработчика `OnChanged`, из них **3 пустых** — только `_G.AutoSpike = arg`, `_G.Ball = arg5`, `_G.BallTrajectory = arg7` |
 | Настоящая логика | **отсутствует.** Упоминаются `Net:FindFirstChild("RE/HitBall")`, `require(Modules.Ball)`, тогглы `AutoSpike`/`ToBallSpot`/`BallTrajectory`, создаются части `ArcSegment_1..19` — но **ни одного** `FireServer`/`InvokeServer` и ни одного потребителя этих глобальных флагов |
 

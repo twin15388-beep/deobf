@@ -3,7 +3,7 @@
 Nothing here touches the network: the "clone" is a temporary git repository built
 in a temp directory and the "decoder" is a two-line Node stub, so the pipeline's
 own logic (pinned extraction, license gate, reproducibility check, audit gate,
-draft manifest) is exercised without depending on local-results/.
+draft manifest) is exercised without depending on work/.
 """
 
 import contextlib
@@ -82,11 +82,11 @@ class PipelineTests(unittest.TestCase):
             wad_recover.require_license(bare, commit)
 
     def test_pipeline_refuses_to_write_into_the_catalog(self):
-        for target in (Path("dobf scripts 1.0/out.lua"), Path("dobf scripts 1.0")):
+        for target in (Path("catalog/out.lua"), Path("catalog")):
             with self.subTest(str(target)):
                 with self.assertRaisesRegex(ValueError, "catalog"):
                     wad_recover.assert_not_catalog(target)
-        wad_recover.assert_not_catalog(Path("local-results/wad-out/out.lua"))
+        wad_recover.assert_not_catalog(Path("work/wad-out/out.lua"))
 
     def test_draft_artifact_carries_hashes_and_empty_human_fields(self):
         source = wad_recover.extract_input(self.repo, self.commit, "Game Script.lua",
@@ -97,7 +97,7 @@ class PipelineTests(unittest.TestCase):
         draft = wad_recover.draft_artifact("Game - Variant.lua", "Game", "Variant",
                                            source, body, license_info,
                                            static_assertions=12)
-        self.assertEqual(draft["published_path"], "dobf scripts 1.0/Game - Variant.lua")
+        self.assertEqual(draft["published_path"], "catalog/Game - Variant.lua")
         self.assertEqual(draft["source"]["sha256"], source["sha256"])
         self.assertEqual(draft["source"]["license_sha256"], license_info["license_sha256"])
         self.assertEqual(draft["verification"]["static_body_assertions"], 12)
