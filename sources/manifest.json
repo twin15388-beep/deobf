@@ -636,7 +636,7 @@
       "language": "Python",
       "kind": "devirtualizer",
       "archive": "sources/binxgtl--luau-vmp-deobf.zip",
-      "sha256": "5722834bd16fe1574013717906af5e944950a9734da277fd477eb67b93209d6b",
+      "sha256": "6382f23dbf327c2076ace477ace631db8ce00168ae910a72642dcb34b8057f3c",
       "files": 182,
       "omitted_files": 0,
       "notes": "Replaces the loose root archive luau-vmp-deobf-main.zip (same upstream commit 2ef1838)."
