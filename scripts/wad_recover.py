@@ -16,7 +16,7 @@ recovery, so the same evidence is produced every time:
 
 It never executes the protected Lua (the pinned decoder statically interprets the
 obfuscator VM; its Lua os/io/debug are JS stubs), never touches the network, and
-never writes into `dobf scripts 1.0/` - publishing stays a reviewed manual step.
+never writes into `catalog/` - publishing stays a reviewed manual step.
 """
 
 from __future__ import annotations
@@ -33,8 +33,8 @@ if str(ROOT) not in sys.path:  # allow `python3 scripts/wad_recover.py`
     sys.path.insert(0, str(ROOT))
 
 from scripts.check_decoder_output import audit  # noqa: E402
-CATALOG = "dobf scripts 1.0"
-DEFAULT_TOOL = "local-results/pdeobf-pinned/prostone4--Prometheus-Deobfuscator-6ee3291ec83f"
+CATALOG = "catalog"
+DEFAULT_TOOL = "work/pdeobf-pinned/prostone4--Prometheus-Deobfuscator-6ee3291ec83f"
 NODE_MEMORY = "--max-old-space-size=6144"
 
 
@@ -164,8 +164,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--game", required=True)
     parser.add_argument("--variant", default="")
     parser.add_argument("--name", default="", help="published file name (not written)")
-    parser.add_argument("--out-dir", default=Path("local-results/wad-out"), type=Path)
-    parser.add_argument("--inputs-dir", default=Path("local-results/inputs"), type=Path)
+    parser.add_argument("--out-dir", default=Path("work/wad-out"), type=Path)
+    parser.add_argument("--inputs-dir", default=Path("work/inputs"), type=Path)
     parser.add_argument("--tool-dir", default=Path(DEFAULT_TOOL), type=Path)
     parser.add_argument("--runs", type=int, default=2)
     parser.add_argument("--repair", type=Path, default=None,

@@ -7,9 +7,9 @@ clear-text prefix such as a Jnkie SDK loader. This tool never fetches scripts,
 runs Lua, checks keys, or decompiles VM bytecode. Only inspect material you are
 authorized to possess; do not publish extracted proprietary stages.
 
-Usage: python3 scripts/inspect_luraph_envelope.py local-results/authorized.lua
-       python3 scripts/inspect_luraph_envelope.py local-results/authorized.lua \
-           --out-dir local-results/envelope-stages
+Usage: python3 scripts/inspect_luraph_envelope.py work/authorized.lua
+       python3 scripts/inspect_luraph_envelope.py work/authorized.lua \
+           --out-dir work/envelope-stages
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIVATE_OUTPUT = (ROOT / "local-results").resolve()
+PRIVATE_OUTPUT = (ROOT / "work").resolve()
 MAX_INPUT = 4_000_000
 MAX_PREFIX = 64_000
 MAX_PACKED = 4_000_000
@@ -118,7 +118,7 @@ def export_stages(directory: Path, stages: tuple[bytes, bytes]) -> None:
     target = directory.resolve()
     if (target == ROOT or ROOT in target.parents) and PRIVATE_OUTPUT != target \
             and PRIVATE_OUTPUT not in target.parents:
-        raise EnvelopeError("repository output must be under ignored local-results/ (or outside the repo)")
+        raise EnvelopeError("repository output must be under ignored work/ (or outside the repo)")
     paths = [directory / filename for _, filename in STAGES]
     if any(path.exists() for path in paths):
         raise EnvelopeError("refusing to overwrite an extracted stage")

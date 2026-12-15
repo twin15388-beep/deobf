@@ -1,6 +1,6 @@
 -- Isolated smoke test for the *manually selected* recovered GPO fragments.
 -- Never loads the protected input, never connects to Roblox or the network.
--- Usage: lua5.1 tests/test_gpo_lunar_fragment.lua 'dobf scripts 1.0/Grand Piece Online - Lunar Hub (partial).lua'
+-- Usage: lua5.1 tests/test_gpo_lunar_fragment.lua 'catalog/Grand Piece Online - Lunar Hub (partial).lua'
 local source = assert(arg[1], "pass the partial GPO Lua module path")
 local calls = { quest = {}, damage = {}, teleports = {}, deferred = {}, ice = 0, deleted = 0 }
 

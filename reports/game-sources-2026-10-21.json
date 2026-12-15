@@ -24,7 +24,7 @@
         "license": "MIT",
         "license_sha256": "97c261a86c2c2c4c761d04c7b04b56ebb4714087180f12ebe6124cfbf49c8f0d"
       },
-      "published_path": "dobf scripts 1.0/Bloxstrike - Hotline UI.lua",
+      "published_path": "catalog/Bloxstrike - Hotline UI.lua",
       "bytes": 38585,
       "sha256": "94ce7f8534d48c402d544927404ac3e3ddfec55d6d3e44148d86728fe835b6db",
       "lines": 1294,
@@ -81,7 +81,7 @@
         "license": "MIT",
         "license_sha256": "84a28f61b10999b544344199d00d2c22358e4de3d8e435a8971a77a8bdbcd0ef"
       },
-      "published_path": "dobf scripts 1.0/Bloxstrike - Memesense (src).lua",
+      "published_path": "catalog/Bloxstrike - Memesense (src).lua",
       "bytes": 209816,
       "sha256": "d39a91a71f461c2db841fd6aabd739dd52ec94c2fcf8803a2f729b66dfd7e4f3",
       "lines": 5008,
@@ -143,7 +143,7 @@
         "license": "MIT",
         "license_sha256": "2fcb4ed14205888a643cc3c591f9862e8742fc0b3d113f0b88f243b45643babf"
       },
-      "published_path": "dobf scripts 1.0/Blade Ball - Nexus Hub.lua",
+      "published_path": "catalog/Blade Ball - Nexus Hub.lua",
       "bytes": 51320,
       "sha256": "46369a1939dd3f6c468f6588ce635d8472a7526e87574dc150a6807a061fdd59",
       "lines": 1985,
@@ -190,7 +190,7 @@
         "license": "MIT",
         "license_sha256": "2b6a3c36beb41ffd245748fbea4308df0ff4995892e48b846837d6866905f2f1"
       },
-      "published_path": "dobf scripts 1.0/Blade Ball - Nightmare Hub (src).lua",
+      "published_path": "catalog/Blade Ball - Nightmare Hub (src).lua",
       "bytes": 13490,
       "sha256": "40b398691bfb10060c43991960ba3dd0c0bcbe55df851ef03443361772f4d68f",
       "lines": 419,
@@ -236,7 +236,7 @@
         "license": "MIT",
         "license_sha256": "1ad6d70361f256c74d27c2370eee1735df7c180e888271d6b2c7ad5e16f87e68"
       },
-      "published_path": "dobf scripts 1.0/Forsaken - Forsaken Plus (src).lua",
+      "published_path": "catalog/Forsaken - Forsaken Plus (src).lua",
       "bytes": 290607,
       "sha256": "247baa13063c5ed550fb72d7703b3fc5566127e5d4f979607ded4576b26bb86f",
       "lines": 5476,
@@ -293,7 +293,7 @@
         "license": "MIT",
         "license_sha256": "d0a00653291296dcd6c83e8432efca0eb065cbcc82f97d9440712926817d3d0c"
       },
-      "published_path": "dobf scripts 1.0/Forsaken - Emotes GUI (src).lua",
+      "published_path": "catalog/Forsaken - Emotes GUI (src).lua",
       "bytes": 38034,
       "sha256": "b0fc874abb563b0c24de799380eb663f081ed2ea0d913fa2310f98b045249a04",
       "lines": 1060,
@@ -348,7 +348,7 @@
         "license": "MIT",
         "license_sha256": "eab74b01a646151363c1c6f769ed858a774a32e996d39452d7ff8044884473d7"
       },
-      "published_path": "dobf scripts 1.0/Blue Lock Rivals - Denzel Dribble (src).lua",
+      "published_path": "catalog/Blue Lock Rivals - Denzel Dribble (src).lua",
       "bytes": 87279,
       "sha256": "b184cab92c53f0277f303c7581b945603b37d846d0232e2776bd544488288f63",
       "lines": 1752,
@@ -395,7 +395,7 @@
         "license": "MIT",
         "license_sha256": "7f1aa306bb6666f474f4166866920a3ee9aa08a08ac3a02d240a43d7a6493931"
       },
-      "published_path": "dobf scripts 1.0/Tower Defense X - TDX Autofarm (src).lua",
+      "published_path": "catalog/Tower Defense X - TDX Autofarm (src).lua",
       "bytes": 8006,
       "sha256": "2974102d25d45ac4717506ebab5d3e1e5777f878b8a8f2128da17aab14e79e17",
       "lines": 230,
@@ -461,7 +461,7 @@
         "license": "MIT",
         "license_sha256": "d4a1106b49a205dfbcd4aeceb62e8dc72f1eef3882911f75af6e491c4b00761d"
       },
-      "published_path": "dobf scripts 1.0/Vesteria - Cheater Soul (src).lua",
+      "published_path": "catalog/Vesteria - Cheater Soul (src).lua",
       "bytes": 132593,
       "sha256": "e5346506cf157ebd136bccb00c7d781a1e62cc71192fc3bd2e2bee78360c81af",
       "lines": 2988,
@@ -512,7 +512,7 @@
         "license": "MIT",
         "license_sha256": "87a5cfe63fde0f5601af908649a30f9f86a76c3fb3e7b4078b51128ec07880f5"
       },
-      "published_path": "dobf scripts 1.0/Blox Fruits - Ardi Hub (src).lua",
+      "published_path": "catalog/Blox Fruits - Ardi Hub (src).lua",
       "bytes": 10519,
       "sha256": "d8977b1a04ee0497838c0143a4a4cc5f48bc207fdd1da1a580ecfe75a2e146c4",
       "lines": 325,
@@ -563,7 +563,7 @@
         "license": "MIT",
         "license_sha256": "ba6f2791cb175d75b0757c09737f2ebe15e76e018379fe7557a9c8ca7b3d74cb"
       },
-      "published_path": "dobf scripts 1.0/Swordburst 2 - Magma Hub module (src).lua",
+      "published_path": "catalog/Swordburst 2 - Magma Hub module (src).lua",
       "bytes": 6984,
       "sha256": "ed13c0c9ee803bcdbf191a2de4b5ff2c015ebc6ea920dc0cb6e909cabe7d9781",
       "lines": 217,
@@ -616,7 +616,7 @@
         "license": "MIT",
         "license_sha256": "ad08d694b5670b07c473ca110b9195c50b4e1707004ea5452ad5634fed69eddb"
       },
-      "published_path": "dobf scripts 1.0/Swordburst 2 - Aztup module (src).lua",
+      "published_path": "catalog/Swordburst 2 - Aztup module (src).lua",
       "bytes": 5980,
       "sha256": "e93582a78a5dda82f8333124b8aaba4d99d660a7de1e7ad6b9104965c07c3160",
       "lines": 150,
@@ -666,7 +666,7 @@
         "license": "MIT",
         "license_sha256": "ad08d694b5670b07c473ca110b9195c50b4e1707004ea5452ad5634fed69eddb"
       },
-      "published_path": "dobf scripts 1.0/Arcane Odyssey - Aztup module (src).lua",
+      "published_path": "catalog/Arcane Odyssey - Aztup module (src).lua",
       "bytes": 30707,
       "sha256": "eee30a31d50cb16faec1e56bde21fb8e1118f6bc1f091a35bb9c93dc5aee2174",
       "lines": 949,
@@ -712,7 +712,7 @@
         "license": "MIT",
         "license_sha256": "ad08d694b5670b07c473ca110b9195c50b4e1707004ea5452ad5634fed69eddb"
       },
-      "published_path": "dobf scripts 1.0/Voxl Blade - Aztup module (src).lua",
+      "published_path": "catalog/Voxl Blade - Aztup module (src).lua",
       "bytes": 46729,
       "sha256": "9d94e2088fe2670d13c93ce5c94171092a9a0d5680c0fa398781eaebd10e84e8",
       "lines": 1347,
@@ -760,7 +760,7 @@
         "license": "MIT",
         "license_sha256": "ad08d694b5670b07c473ca110b9195c50b4e1707004ea5452ad5634fed69eddb"
       },
-      "published_path": "dobf scripts 1.0/Adventure Tales - Aztup module (src).lua",
+      "published_path": "catalog/Adventure Tales - Aztup module (src).lua",
       "bytes": 13173,
       "sha256": "a505d930701bdd6f9a34b2bf70e91533cbf41a65f17b24b30008b289bb04e74e",
       "lines": 482,

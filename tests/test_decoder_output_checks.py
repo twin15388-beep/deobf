@@ -96,11 +96,11 @@ class AuditGateTests(unittest.TestCase):
         from pathlib import Path
         root = Path(__file__).resolve().parents[1]
         names = [
-            "dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua",
-            "dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua",
-            "dobf scripts 1.0/Slap Battles - Tryhard AI Demo.lua",
-            "dobf scripts 1.0/Prison Life - volmaks ESP Freecam.lua",
-            "dobf scripts 1.0/Work at a Pizza Place - Order4.lua",
+            "catalog/Your Bizarre Adventure - Revenge Hub.lua",
+            "catalog/Jujutsu Shenanigans - Sonic Moveset.lua",
+            "catalog/Slap Battles - Tryhard AI Demo.lua",
+            "catalog/Prison Life - volmaks ESP Freecam.lua",
+            "catalog/Work at a Pizza Place - Order4.lua",
         ]
         for name in names:
             with self.subTest(name):
@@ -126,7 +126,7 @@ class CatalogGuardTests(unittest.TestCase):
         from scripts import verify_results
 
         root = Path(__file__).resolve().parents[1]
-        name = "dobf scripts 1.0/Slap Battles - Tryhard AI Demo.lua"
+        name = "catalog/Slap Battles - Tryhard AI Demo.lua"
         manifest = json.loads((root / "reports/game-sources-2026-10-23-wad.json")
                               .read_text(encoding="utf-8"))
         artifact = next(a for a in manifest["artifacts"]
@@ -135,7 +135,7 @@ class CatalogGuardTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
-            (temp / "dobf scripts 1.0").mkdir(parents=True)
+            (temp / "catalog").mkdir(parents=True)
             (temp / name).write_bytes(data)
             # Keep size/hashes consistent so only the new guard can fire.
             doctored = json.loads(json.dumps(artifact))

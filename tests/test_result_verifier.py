@@ -16,12 +16,12 @@ class PublishedResultVerifierTests(unittest.TestCase):
     def test_size_hash_and_duplicate_detection(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            output = root / "dobf scripts 1.0" / "Sample mode - Synthetic output.lua"
+            output = root / "catalog" / "Sample mode - Synthetic output.lua"
             output.parent.mkdir()
             data = b"-- static synthetic output\n"
             output.write_bytes(data)
             artifact = {
-                "path": "dobf scripts 1.0/Sample mode - Synthetic output.lua",
+                "path": "catalog/Sample mode - Synthetic output.lua",
                 "bytes": len(data),
                 "sha256": hashlib.sha256(data).hexdigest(),
             }
@@ -42,7 +42,7 @@ class PublishedResultVerifierTests(unittest.TestCase):
     def test_unlisted_files_are_not_silently_accepted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            output = root / "dobf scripts 1.0"
+            output = root / "catalog"
             output.mkdir()
             (root / "report.json").write_text(json.dumps({"cases": []}))
             with patch.object(verify_results, "ROOT", root), patch.object(
@@ -56,10 +56,10 @@ class PublishedResultVerifierTests(unittest.TestCase):
     def test_historical_removed_files_must_stay_absent(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            old = root / "dobf scripts 1.0" / "Old binary.container.bin"
+            old = root / "catalog" / "Old binary.container.bin"
             old.parent.mkdir()
             old_artifact = {
-                "path": "dobf scripts 1.0/Old binary.container.bin",
+                "path": "catalog/Old binary.container.bin",
                 "bytes": 4,
                 "sha256": hashlib.sha256(b"test").hexdigest(),
             }

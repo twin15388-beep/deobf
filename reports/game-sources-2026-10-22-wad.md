@@ -1,6 +1,6 @@
 # Два полных WAD-восстановления: Your Bizarre Adventure и Jujutsu Shenanigans — 22 октября 2026
 
-**Добавлены два игровых Lua, раскрытых из защищённых входов, и ни одного нового `(src)`.** В [`dobf scripts 1.0/`](../dobf%20scripts%201.0/README.md) теперь **63 файла: 28 восстановлений/частичных результатов и 35 прежних `(src)`**. Оба новых файла — **полное статическое раскрытие** WeAreDevs/WAD v1.0.0 (не частичная реконструкция): тело вывода декодера скопировано без изменений, добавлен только наш заголовок с происхождением и лицензией. Входы взяты из закреплённых MIT-коммитов через `git clone`; Pastefy и API для получения скриптов не использовались, ключи не подбирались, защищённый top-level не исполнялся, Roblox не запускался. [Манифест с SHA-256](game-sources-2026-10-22-wad.json).
+**Добавлены два игровых Lua, раскрытых из защищённых входов, и ни одного нового `(src)`.** В [`catalog/`](../catalog/README.md) теперь **63 файла: 28 восстановлений/частичных результатов и 35 прежних `(src)`**. Оба новых файла — **полное статическое раскрытие** WeAreDevs/WAD v1.0.0 (не частичная реконструкция): тело вывода декодера скопировано без изменений, добавлен только наш заголовок с происхождением и лицензией. Входы взяты из закреплённых MIT-коммитов через `git clone`; Pastefy и API для получения скриптов не использовались, ключи не подбирались, защищённый top-level не исполнялся, Roblox не запускался. [Манифест с SHA-256](game-sources-2026-10-22-wad.json).
 
 > **Предел проверки.** Компиляция Lua 5.1 доказывает синтаксис, а макетные проверки — только то, что восстановленный код делает на подставных объектах. Ни один файл не проверялся в Roblox, приём сервером игровых remote не подтверждён, поведенческая эквивалентность незащищённому оригиналу не утверждается. Повторный прогон декодера дал **побайтово тот же** SHA-256 для обоих тел — это воспроизводимость инструмента, а не доказательство полноты.
 
@@ -8,8 +8,8 @@
 
 | Игра | Защищённый вход (закреплённый коммит) | Размер / SHA-256 входа | Результат |
 | --- | --- | --- | --- |
-| Your Bizarre Adventure | [`volmaksDev/My-Scripts@231da028`](https://github.com/volmaksDev/My-Scripts/blob/231da028cc84a5e0dcd9ece97a0008aec47dc794/YBA.lua), файл `YBA.lua`, MIT (LICENSE, SHA-256 `24ba1203a72495d8537a3b1eabfa866255cb91e0f83b2e65694f5fe76d098af7`) | 261 300 байт, `f86244ca7b694f450f42182039bce37f4d296c5639c1c9f85f35cf5d636f40ff` | [Your Bizarre Adventure - Revenge Hub.lua](../dobf%20scripts%201.0/Your%20Bizarre%20Adventure%20-%20Revenge%20Hub.lua), 39 566 байт (тело 36 413 / 1 353 строки), SHA-256 `c50a3769ab8933b39348c79627671c54d6f7524a1d667acb08f4ffbf46edab96` |
-| Jujutsu Shenanigans | [`CelerityRBLX/Roblox@5fe709f2`](https://github.com/CelerityRBLX/Roblox/blob/5fe709f2a15f8b9e900529bc32d6badb78437607/Jujutsu%20Shenanigans/Sonic.lua), файл `Jujutsu Shenanigans/Sonic.lua`, MIT (LICENSE, SHA-256 `c5a94d034dc2fab5214ebf257c0a507ac7be47199f1371a4fe63d786b205bad7`) | 272 712 байт, `dd255706af4fddd62f16a0ce814c1b1da6c88f8e0ec8cf76ae5236b6e28d8b57` | [Jujutsu Shenanigans - Sonic Moveset.lua](../dobf%20scripts%201.0/Jujutsu%20Shenanigans%20-%20Sonic%20Moveset.lua), 43 025 байт (тело 39 719 / 1 472 строки), SHA-256 `798c0be68288f551790f38f4a862a2f4150c07c8b669ccdcfbb49d3702b022cf` |
+| Your Bizarre Adventure | [`volmaksDev/My-Scripts@231da028`](https://github.com/volmaksDev/My-Scripts/blob/231da028cc84a5e0dcd9ece97a0008aec47dc794/YBA.lua), файл `YBA.lua`, MIT (LICENSE, SHA-256 `24ba1203a72495d8537a3b1eabfa866255cb91e0f83b2e65694f5fe76d098af7`) | 261 300 байт, `f86244ca7b694f450f42182039bce37f4d296c5639c1c9f85f35cf5d636f40ff` | [Your Bizarre Adventure - Revenge Hub.lua](../catalog/Your%20Bizarre%20Adventure%20-%20Revenge%20Hub.lua), 39 566 байт (тело 36 413 / 1 353 строки), SHA-256 `c50a3769ab8933b39348c79627671c54d6f7524a1d667acb08f4ffbf46edab96` |
+| Jujutsu Shenanigans | [`CelerityRBLX/Roblox@5fe709f2`](https://github.com/CelerityRBLX/Roblox/blob/5fe709f2a15f8b9e900529bc32d6badb78437607/Jujutsu%20Shenanigans/Sonic.lua), файл `Jujutsu Shenanigans/Sonic.lua`, MIT (LICENSE, SHA-256 `c5a94d034dc2fab5214ebf257c0a507ac7be47199f1371a4fe63d786b205bad7`) | 272 712 байт, `dd255706af4fddd62f16a0ce814c1b1da6c88f8e0ec8cf76ae5236b6e28d8b57` | [Jujutsu Shenanigans - Sonic Moveset.lua](../catalog/Jujutsu%20Shenanigans%20-%20Sonic%20Moveset.lua), 43 025 байт (тело 39 719 / 1 472 строки), SHA-256 `798c0be68288f551790f38f4a862a2f4150c07c8b669ccdcfbb49d3702b022cf` |
 
 Оба входа начинаются с `--[[ v1.0.0 https://wearedevs.net/obfuscator ]]`. Инструмент — уже закреплённый в репозитории [`prostone4/Prometheus-Deobfuscator@6ee3291e`](../sources/manifest.json) через [`scripts/prepare_pdeobf.py`](../scripts/prepare_pdeobf.py) (две локальные правки опечаток парсера/переходов). Его интерпретатор не обращается к сети и не вызывает Node-API: `os`/`io`/`debug` внутри Lua-окружения — JS-заглушки (`os.exit` бросает ошибку, `io.write` пишет в буфер), `child_process`/`http`/`fetch` в `src/` отсутствуют. SHA-256 тел после двух прогонов: `f8a9821d6257b7e402a3e64e533febd1ee71b158acc004207427f72b4a2c1ba0` (YBA) и `7cd429ed7fa480b1d009438b756fbcea71fff0d3792d956cb205e28bab9bf2f4` (JJS).
 
@@ -58,20 +58,20 @@
 
 ```bash
 # Интерпретатор Lua 5.1 (исходники качаются с github.com, ничего не исполняется):
-python3 scripts/prepare_lua51.py local-results/lua51 \
-  --check 'dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua' \
-  --check 'dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua'
+python3 scripts/prepare_lua51.py work/lua51 \
+  --check 'catalog/Your Bizarre Adventure - Revenge Hub.lua' \
+  --check 'catalog/Jujutsu Shenanigans - Sonic Moveset.lua'
 
 # Повторное раскрытие своего законно полученного входа (защищённый Lua не запускать):
 PDEOBF_ROOT=$(python3 scripts/prepare_pdeobf.py)
 node "$PDEOBF_ROOT/bin/pdeobf.js" /путь/к/YBA.lua --force -o /tmp/yba.lua
 
 # Макетные и статистические проверки восстановленных тел:
-LUA51=local-results/lua51/lua5.1 \
-  local-results/lua51/lua5.1 tests/test_yba_revenge_hub.lua \
-  'dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua'          # 36 проверок
-local-results/lua51/lua5.1 tests/test_jjs_sonic_static.lua \
-  'dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua'           # 35 проверок
+LUA51=work/lua51/lua5.1 \
+  work/lua51/lua5.1 tests/test_yba_revenge_hub.lua \
+  'catalog/Your Bizarre Adventure - Revenge Hub.lua'          # 36 проверок
+work/lua51/lua5.1 tests/test_jjs_sonic_static.lua \
+  'catalog/Jujutsu Shenanigans - Sonic Moveset.lua'           # 35 проверок
 ```
 
 - [`tests/test_yba_revenge_hub.lua`](../tests/test_yba_revenge_hub.lua) — **36 офлайн-проверок** на подставных объектах: сеть, файловые API и WindUI заглушены, бесконечные циклы обрезаны бюджетом шагов. Проверяются фазы «без глобального `Window`» (падение именно на нём, созданные до этого тумблеры) и «с глобалом» (7 вкладок, телепорты по `workspace.FastTravel` и к Ascended Dio, подбор предметов с нажатием `E`, продажа через диалог продавца, три вида ESP, god mode со списком игнорирования, порог покупки стрелы 50000, бесконечный Server Hop без `TeleportService`).
@@ -86,4 +86,4 @@ local-results/lua51/lua5.1 tests/test_jjs_sonic_static.lua \
 - **`Xowie89/Roblox-Scripts` (MIT):** `Anime Training Simulator.lua`, `Factory Simulator [OVERHAUL].lua`, `Hospital Tycoon.lua` — MoonSec V2; без рабочего девиртуализатора публиковать нечего. `Item Factory.lua` (MoonSec V3) уже опубликован ранее как `(partial)`.
 - Поиск кода GitHub по сочетаниям «название игры + заголовок защиты» для пяти приоритетных игр дал 0–1 совпадений (индекс не включает крупные минифицированные файлы); тела входов через API не запрашивались.
 
-**Контроль:** 74 Python-теста (было 68; +6 новых), проверка **63** опубликованных игровых файлов, **40** архивов исходников, один Node-тест и `git diff --check` проходят; оба Lua-теста проходят на собранном Lua 5.1.1. Защищённые входы, промежуточные выводы декодера, клоны сторонних репозиториев и собранный интерпретатор лежат в игнорируемом `local-results/` и в Git не добавлены.
+**Контроль:** 74 Python-теста (было 68; +6 новых), проверка **63** опубликованных игровых файлов, **40** архивов исходников, один Node-тест и `git diff --check` проходят; оба Lua-теста проходят на собранном Lua 5.1.1. Защищённые входы, промежуточные выводы декодера, клоны сторонних репозиториев и собранный интерпретатор лежат в игнорируемом `work/` и в Git не добавлены.

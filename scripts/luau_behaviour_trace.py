@@ -9,15 +9,15 @@ The workaround used here is to inline the sample into the driver as a long
 bracket string and let every observable request the payload makes go to stdout,
 which the caller redirects to a file:
 
-    python3 scripts/luau_behaviour_trace.py sample.lua local-results/trace.luau
-    luau local-results/trace.luau > local-results/trace.txt
+    python3 scripts/luau_behaviour_trace.py sample.lua work/trace.luau
+    luau work/trace.luau > work/trace.txt
 
 The generated driver never reaches the network and never patches a licence
 check.  It gives the payload stub `game`/`workspace`/service proxies, records
 `Connect`/index/assignment/call events, answers `HttpGet` with a tiny no-op
 module and answers datatype constructors (`Vector3`, `UDim2`, ...) with stubs.
 That is enough to watch which request the payload sends to the game, which is
-how the MoonSec V3 samples in `local-results/scan/` were classified
+how the MoonSec V3 samples in `work/scan/` were classified
 (undefined-global call vs. KaVo-UI fetch vs. VM bootstrap stall).
 
 Notes

@@ -23,7 +23,7 @@
 ## Как это получено
 
 ```bash
-python3 deobf-report/tools/pipeline.py obfuscated.lua --out results/<игра>/<сэмпл> -v
+python3 reports/legacy/tools/pipeline.py obfuscated.lua --out results/<игра>/<сэмпл> -v
 ```
 
 Пайплайн сам: определяет обфускатор → запускает нужный девиртуализатор/лифтер →

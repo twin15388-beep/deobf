@@ -1,7 +1,7 @@
 # Деобфускация скриптов Roblox: инструменты, проверка и результаты
 
 Дата: 2026-10-28. Песочница Linux, 2 vCPU, 3 GB RAM, Node 22, Python 3.11, g++/make.
-Все команды, логи и скрипты — в каталоге `deobf-report/` и в рабочем дереве `work/` (в git не попадает).
+Все команды, логи и скрипты — в каталоге `reports/legacy/` и в рабочем дереве `work/` (в git не попадает).
 
 ---
 
@@ -20,9 +20,9 @@
 3. **Следствие:** PSU 4.0 **и** PSU 4.5 теперь дают настоящий Lua-исходник (раньше — только дизасм):
    `ano.lua` — 56 150 строк, `Kingpiece.lua` — 26 393, `BloxFruit` — 36 695.
 4. **Инструментов стало заметно больше** (было 8, стало 14 рабочих/проверенных) — см. §3 и §3.1.
-5. **Появилась папка с результатами** `deobf-report/results/` — там рабочий код (`script.lua`) и
+5. **Появилась папка с результатами** `reports/legacy/results/` — там рабочий код (`script.lua`) и
    `PARTS.md` с названиями партов/фич по каждому сэмплу, плюс индекс `INDEX.md`.
-6. Всё это собрано в один автоматический пайплайн: `deobf-report/tools/pipeline.py` (детект →
+6. Всё это собрано в один автоматический пайплайн: `reports/legacy/tools/pipeline.py` (детект →
    деобфускатор → ремонт байткода → unluac → разбор частей → `LOG.txt`).
 
 ---
@@ -40,7 +40,7 @@
 | GPO (Grand Piece Online) | Обфусцированных публичных сэмплов **не найдено** — в паблике только исходники хабов. |
 | YBA (Your Bizarre Adventure) | То же: только открытые GUI-скрипты, обфусцированных версий в публичном GitHub нет. |
 | Illegal Soccer | Только SEO-мусорные репозитории (`.github`-заглушки), кода нет вообще. |
-| Где смотреть результат | `deobf-report/results/` — `INDEX.md`, по каталогам `script.lua` + `PARTS.md` + `LOG.txt`. |
+| Где смотреть результат | `reports/legacy/results/` — `INDEX.md`, по каталогам `script.lua` + `PARTS.md` + `LOG.txt`. |
 
 ---
 
@@ -48,21 +48,21 @@
 
 1. **Luau-рантайм.** Деобфускатор Luraph v15 — Node-обёртка, которая исполняет скрипт в песочнице через бинарники `luau` / `luau-ast` из `bin/` (в zip лежат только `.exe`).
    Скачать готовые Linux-сборки нельзя (release-assets заблокированы), поэтому Luau собран из исходников (`luau-lang/luau`, 0.744) вручную, без cmake:
-   * `deobf-report/tools/build_luau.sh` — компилирует Ast/Compiler/Bytecode/VM + собственный минимальный раннер `luau_runner.cpp`;
-   * `deobf-report/tools/build_ast.sh` — `luau-ast` (JSON-AST, нужен `vmmap`);
+   * `reports/legacy/tools/build_luau.sh` — компилирует Ast/Compiler/Bytecode/VM + собственный минимальный раннер `luau_runner.cpp`;
+   * `reports/legacy/tools/build_ast.sh` — `luau-ast` (JSON-AST, нужен `vmmap`);
    * раннер реализует то, чего нет в стоковом Luau CLI, но нужно харнессу: `loadstring`, `warn`, `task.*`, `collectgarbage`, `debug.profilebegin/setmemorycategory`, **REPL-режим по stdin** (через него работает долгоживущий HarnessServer) и `require("./file")`.
    *(Первая версия раннера молча «проглатывала» ошибки: msgh-функция оказывалась поверх чанка, т.е. pcall вызывал traceback вместо скрипта. Исправлено — трейсбэки и коды возврата теперь честные.)*
 2. **Баг в самом деобфускаторе.** `src/devirt_bridge.py`: `DummyArgs` не содержал `keep_harness`, из-за чего девиртуализация падала с `AttributeError` и скрипт уходил в «behaviour trace» (37 строк вместо 5170). Добавлен `__getattr__` с дефолтом.
 3. **PSU-Deobfuscator** на финальном шаге зовёт `java -jar unluac.jar`. JVM в песочнице нет ⇒ патч `--bytecode`: при ошибке декомпайла всё равно сохранять восстановленный Lua 5.1 байткод.
 4. **JVM появилась:** `pip download jdk4py` → распаковка whl → `jdk/jdk4py/java-runtime/bin/java` (OpenJDK 25, только JRE — `javac` нет, но `java -jar` работает). Теперь unluac запускается.
 5. **Главный баг — битый байткод, а не декомпилятор.** После лифта PSU/MoonSec в чанке занижен `maxstacksize` и последний `RETURN` имеет лишние значения. Симптомы: `unluac` → `ArrayIndexOutOfBoundsException: Index 1 out of bounds`, `luadec` → `cannot find blockend` / segfault (`rc=134/139`), `luac -p` → `bad code in precompiled chunk`.
-   Лечение — `deobf-report/tools/lua51_repair.py` (правит чанк **in place**): пересчитывает `maxstacksize` по всем опкодам функции и переписывает финальный `RETURN a, b` в `RETURN a, 1`.
+   Лечение — `reports/legacy/tools/lua51_repair.py` (правит чанк **in place**): пересчитывает `maxstacksize` по всем опкодам функции и переписывает финальный `RETURN a, b` в `RETURN a, 1`.
    ```bash
    python3 tools/lua51_repair.py in.luac out.luac -v
    java -jar tools/PSU-Deobfuscator/tools/unluac.jar out.luac --output out.lua
    ```
    Проверено: у `KL_msv3_v14` было 15 битых прототипов из 95, у PSU-сэмпла Kingpiece — 39 из 265 (один `maxstack` был занижен с 257 до 2). После патча unluac отдаёт `rc=0`.
-6. **Собственный дизассемблер остаётся как резерв:** `deobf-report/tools/lua51_disasm.py` (Lua 5.1 байткод → псевдо-Lua с RK-константами и метками) — используется, если unluac всё же падает.
+6. **Собственный дизассемблер остаётся как резерв:** `reports/legacy/tools/lua51_disasm.py` (Lua 5.1 байткод → псевдо-Lua с RK-константами и метками) — используется, если unluac всё же падает.
 
 ---
 
@@ -98,7 +98,7 @@
 | **`pipeline.py`** (мой) | Python | **Работает** | Детект обфускатора по 16 маркерам + цепочка фолбэков (psu → moonsec_v3 → ironbrew → unprom), ремонт, декомпайл, разбор частей, `LOG.txt`. |
 | **`collect_results.py`** (мой) | Python | **Работает** | Собирает выходы пайплайна в `results/` и генерирует `INDEX.md`; отбрасывает «первые слои» короче 60 строк. |
 
-Все свои скрипты — в `deobf-report/tools/`. Прежний `lua51_disasm.py` остался как резервный дизассемблер.
+Все свои скрипты — в `reports/legacy/tools/`. Прежний `lua51_disasm.py` остался как резервный дизассемблер.
 
 ---
 
@@ -108,7 +108,7 @@
 
 Источники: `XxBoomer/script` (`unfazed/Kingpiece.lua`, `ano.lua`), `hankiwastaken/Cracks`
 (`Lightux/v1.3`, `v1.4`, `v1.5`), плюс сэмпл Blox Fruits из той же коллекции.
-Все выходы лежат в `deobf-report/results/king_legacy/<сэмпл>/{script.lua,PARTS.md,LOG.txt}`.
+Все выходы лежат в `reports/legacy/results/king_legacy/<сэмпл>/{script.lua,PARTS.md,LOG.txt}`.
 
 | Файл | Обфускатор | Вход | Результат | Что внутри (парты/фичи) |
 |---|---|---|---|---|
@@ -216,7 +216,7 @@ PSU 4.0/4.5 и MoonSec V3 теперь дают настоящий Lua, а не 
 ## 7. Артефакты
 
 ```
-deobf-report/
+reports/legacy/
 ├── results/                                   # ← ГЛАВНОЕ: рабочий код + названия партов
 │   ├── INDEX.md                               #   таблица всех результатов
 │   ├── README.md                              #   что внутри и как получено
@@ -245,22 +245,22 @@ deobf-report/
 
 ```bash
 # 0. один вызов на любой обфусцированный файл: детект + деобфускация + PARTS.md
-python3 deobf-report/tools/pipeline.py obfuscated.lua --out results/<игра>/<сэмпл> -v
+python3 reports/legacy/tools/pipeline.py obfuscated.lua --out results/<игра>/<сэмпл> -v
 
 # 1. Luraph v15 (нужен собранный Luau-рантайм)
-deobf-report/tools/build_luau.sh && deobf-report/tools/build_ast.sh
+reports/legacy/tools/build_luau.sh && reports/legacy/tools/build_ast.sh
 cd Deobfuscator-Luraph-V15-master && node deob.js sample.lua -o out.lua
 
 # 2. MoonSec V3 -> байткод -> ремонт -> unluac -> Lua
 node moonsec-js-deobf/bin/moonsec.js -dev -i in.lua -o out.luac
-python3 deobf-report/tools/lua51_repair.py out.luac out.fixed
+python3 reports/legacy/tools/lua51_repair.py out.luac out.fixed
 java -jar PSU-Deobfuscator/tools/unluac.jar out.fixed --output out.lua
 
 # 3. PSU 4.0/4.5 -> байткод -> ремонт -> unluac -> Lua
 node PSU-Deobfuscator/src/cli.js in.lua --bytecode out.luac
-python3 deobf-report/tools/lua51_repair.py out.luac out.fixed
+python3 reports/legacy/tools/lua51_repair.py out.luac out.fixed
 java -jar PSU-Deobfuscator/tools/unluac.jar out.fixed --output out.lua
 
 # 4. разбор частей (фичи/парты/URL)
-python3 deobf-report/tools/extract_parts.py out.lua -o PARTS.md --game "King Legacy"
+python3 reports/legacy/tools/extract_parts.py out.lua -o PARTS.md --game "King Legacy"
 ```

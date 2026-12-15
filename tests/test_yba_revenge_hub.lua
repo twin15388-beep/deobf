@@ -1,7 +1,7 @@
 -- Offline mock test of the RECOVERED WeAreDevs/WAD output, never its protected input.
 -- No network, no executor file APIs, no real WindUI, no Roblox services: every
 -- service is a stub and the script's endless loops are cut by a step budget.
--- Lua 5.1: lua5.1 tests/test_yba_revenge_hub.lua 'dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua'
+-- Lua 5.1: lua5.1 tests/test_yba_revenge_hub.lua 'catalog/Your Bizarre Adventure - Revenge Hub.lua'
 local path = assert(arg[1], "pass the recovered Lua file")
 local published = assert(io.open(path, "r")):read("*a")
 -- Only the recovered body counts: our own header may name TeleportService.

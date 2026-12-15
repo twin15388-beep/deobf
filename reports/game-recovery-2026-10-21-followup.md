@@ -1,6 +1,6 @@
 # GPO: восстановление двух обработчиков и исправление PSU-лифта — 21 октября 2026
 
-**Результат:** улучшен существующий частичный [Grand Piece Online — Lunar Hub](../dobf%20scripts%201.0/Grand%20Piece%20Online%20-%20Lunar%20Hub%20%28partial%29.lua), **16 606 байт / 327 строк**, SHA-256 `a5063f297e7e6d06ff3d449db1c1df799411a804e4cd8f156a0b29fa7947e0ac`. Параметры и сами функции описаны [рядом с кодом](../dobf%20scripts%201.0/README.md). Это **не восстановленный целиком хаб и не готовый автономный автофарм**. Прочие 11 опубликованных файлов десяти игр сохранены. Исходный защищённый [`c0deblox/Scripts:GPO.lua@472dc587`](https://github.com/c0deblox/Scripts/blob/472dc5871faae68dfcfbba6485a619275063ee16/GPO.lua), SHA-256 `0f6a4be8f4477de671068d6b19977088281e9fc098a00f72b5c53bf3f0320f30`, не запускался (как и любой top-level восстановленного хаба). Права на сторонний скрипт не проверены.
+**Результат:** улучшен существующий частичный [Grand Piece Online — Lunar Hub](../catalog/Grand%20Piece%20Online%20-%20Lunar%20Hub%20%28partial%29.lua), **16 606 байт / 327 строк**, SHA-256 `a5063f297e7e6d06ff3d449db1c1df799411a804e4cd8f156a0b29fa7947e0ac`. Параметры и сами функции описаны [рядом с кодом](../catalog/README.md). Это **не восстановленный целиком хаб и не готовый автономный автофарм**. Прочие 11 опубликованных файлов десяти игр сохранены. Исходный защищённый [`c0deblox/Scripts:GPO.lua@472dc587`](https://github.com/c0deblox/Scripts/blob/472dc5871faae68dfcfbba6485a619275063ee16/GPO.lua), SHA-256 `0f6a4be8f4477de671068d6b19977088281e9fc098a00f72b5c53bf3f0320f30`, не запускался (как и любой top-level восстановленного хаба). Права на сторонний скрипт не проверены.
 
 ## Почему раньше ломались бочки и как это исправлено
 
@@ -16,7 +16,7 @@
 | `tweenAboveNpc(targetNpc)` | #22 / `0_16` с upvalue `LocalPlayer` | Считает время до `targetNpc.HumanoidRootPart.CFrame`; переносит игрока Tween на **3 студа над `Head.CFrame` и 5 позади `lookVector`**, ждёт завершения и снимает `_G.teleporting`; этот прототип вызывается из исходного цикла NPC #84 | Два сценария и userdata-время сравнены с байткодом #22/#9; **не** выбирает NPC, не атакует и не включает цикл NPC |
 | `normalBarrelLoop(enabled,deps)` | #72 / `0_56` с UI-upvalue | `enabled` устанавливает `getgenv().ON`; считает два плеча ETA, показывает `deps.banner({Text=...})`; пока ON, идёт к **(-561.834045, 11.9474373, -4466.64453)**, ждёт и отправляет `Events.Barrel:FireServer({action="Buy",barrelType="Normal"})`, затем к **(-4497.41309, 5.98184872, -2668.52979)** и отправляет `Sell` | Три исхода (одна покупка/продажа, флаг `good=true`, выключенный цикл) сверены **только с исправленным** выбранным байткодом. По умолчанию использует `teleportNumeric` при `getgenv().noclip=false`: дополнительные 9 аргументов поворота прототип #12 с тремя параметрами игнорирует; `deps.teleport` — необязательная подмена. Нужны `deps.banner`, `_G.speed`, изначально `getgenv().good=false`, `wait` и игровые объекты; нет GUI или полного пути `teleport` для userdata/noclip |
 
-Реальный фрагмент **опубликованного кода**, не просто название обработчика (полная версия [в Lua-файле](../dobf%20scripts%201.0/Grand%20Piece%20Online%20-%20Lunar%20Hub%20%28partial%29.lua)):
+Реальный фрагмент **опубликованного кода**, не просто название обработчика (полная версия [в Lua-файле](../catalog/Grand%20Piece%20Online%20-%20Lunar%20Hub%20%28partial%29.lua)):
 
 ```lua
 local function normalBarrelLoop(enabled, deps)
@@ -61,14 +61,14 @@ python3 scripts/extract_lua51_prototype.py /tmp/GPO-fixed.luac 0_10 /tmp/gpo-tel
 python3 scripts/extract_lua51_prototype.py /tmp/GPO-fixed.luac 0_16 /tmp/gpo-npc.luac --wrap-upvalues
 python3 scripts/extract_lua51_prototype.py /tmp/GPO-fixed.luac 0_56 /tmp/gpo-barrels.luac --wrap-upvalues
 lua5.1 tests/test_gpo_npc_tween.lua \
-  'dobf scripts 1.0/Grand Piece Online - Lunar Hub (partial).lua' \
+  'catalog/Grand Piece Online - Lunar Hub (partial).lua' \
   /tmp/gpo-time.luac /tmp/gpo-npc.luac
 lua5.1 tests/test_gpo_barrels.lua \
-  'dobf scripts 1.0/Grand Piece Online - Lunar Hub (partial).lua' \
+  'catalog/Grand Piece Online - Lunar Hub (partial).lua' \
   /tmp/gpo-fromto.luac /tmp/gpo-barrels.luac \
   /tmp/gpo-time.luac /tmp/gpo-teleport.luac
 lua5.1 tests/test_gpo_teleport_numeric.lua \
-  'dobf scripts 1.0/Grand Piece Online - Lunar Hub (partial).lua' \
+  'catalog/Grand Piece Online - Lunar Hub (partial).lua' \
   /tmp/gpo-time.luac /tmp/gpo-teleport.luac
 node --test tests/test_lift_psu_multireturn.mjs
 python3 -m unittest discover -s tests -p 'test_extract_lua51_prototype.py'

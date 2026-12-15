@@ -40,15 +40,15 @@ WAD3 = SOURCE_REPORTS[7]
 # bodies from MIT-pinned WeAreDevs/WAD inputs.
 WAD_REPORTS = (WAD, WAD2, WAD3)
 PROTECTED_PARTIAL_CASES = {
-    "dobf scripts 1.0/Zero Academia - ZeroScripts (partial).lua": 28,
-    "dobf scripts 1.0/Item Factory - MoonSec V3 (partial).lua": 44,
-    "dobf scripts 1.0/Anime Fighters Simulator - PSU (partial).lua": 20,
+    "catalog/Zero Academia - ZeroScripts (partial).lua": 28,
+    "catalog/Item Factory - MoonSec V3 (partial).lua": 44,
+    "catalog/Anime Fighters Simulator - PSU (partial).lua": 20,
 }
 # Offline evidence required from each WAD recovery. A mock count of 0 is only
 # accepted together with a static-body assertion count, so an untested file can
 # never be published silently.
 WAD_EVIDENCE = {
-    "dobf scripts 1.0/Your Bizarre Adventure - Revenge Hub.lua": {
+    "catalog/Your Bizarre Adventure - Revenge Hub.lua": {
         "mock_game_assertions": 36,
         "static_body_assertions": None,
         "body_contains": (
@@ -58,7 +58,7 @@ WAD_EVIDENCE = {
         ),
         "body_excludes": (b"loadstring(game:HttpGet(\"https://pastebin",),
     },
-    "dobf scripts 1.0/Jujutsu Shenanigans - Sonic Moveset.lua": {
+    "catalog/Jujutsu Shenanigans - Sonic Moveset.lua": {
         "mock_game_assertions": 0,
         "static_body_assertions": 35,
         "body_contains": (
@@ -68,7 +68,7 @@ WAD_EVIDENCE = {
         ),
         "body_excludes": (b"loadstring(",),
     },
-    "dobf scripts 1.0/Slap Battles - Tryhard AI Demo.lua": {
+    "catalog/Slap Battles - Tryhard AI Demo.lua": {
         "mock_game_assertions": 0,
         "static_body_assertions": 14,
         "body_contains": (
@@ -78,7 +78,7 @@ WAD_EVIDENCE = {
         ),
         "body_excludes": (b"HttpGet", b"loadstring(", b"goto "),
     },
-    "dobf scripts 1.0/Prison Life - volmaks ESP Freecam.lua": {
+    "catalog/Prison Life - volmaks ESP Freecam.lua": {
         "mock_game_assertions": 0,
         "static_body_assertions": 15,
         "body_contains": (
@@ -88,7 +88,7 @@ WAD_EVIDENCE = {
         ),
         "body_excludes": (b"FireServer(", b"InvokeServer(", b"goto "),
     },
-    "dobf scripts 1.0/Murder Mystery 2 - volmaks Coin Farm.lua": {
+    "catalog/Murder Mystery 2 - volmaks Coin Farm.lua": {
         "mock_game_assertions": 0,
         "static_body_assertions": 15,
         "body_contains": (
@@ -98,7 +98,7 @@ WAD_EVIDENCE = {
         ),
         "body_excludes": (b"goto ", b"pastefy", b"rscripts.net"),
     },
-    "dobf scripts 1.0/Work at a Pizza Place - Order4.lua": {
+    "catalog/Work at a Pizza Place - Order4.lua": {
         "mock_game_assertions": 0,
         "static_body_assertions": 14,
         "body_contains": (
@@ -130,7 +130,7 @@ def verify() -> int:
             if not isinstance(name, str):
                 raise ValueError(f"Invalid output path: {name}")
             parts = PurePosixPath(name).parts
-            if (len(parts) != 2 or parts[0] != "dobf scripts 1.0"
+            if (len(parts) != 2 or parts[0] != "catalog"
                     or name in seen or ".." in parts or name.startswith("/")):
                 raise ValueError(f"Invalid or duplicate output path: {name}")
             seen.add(name)
@@ -194,7 +194,7 @@ def verify() -> int:
                             raise ValueError(f"Missing complete Apache-2.0 license for {name}")
                     elif not (b"No standard LICENSE" in header and b"no SPDX" in header):
                         raise ValueError(f"Missing source rights warning in {name}")
-                    if name == "dobf scripts 1.0/Grand Piece Online - Aztup main (src).lua":
+                    if name == "catalog/Grand Piece Online - Aztup main (src).lua":
                         if (source["sha256"] == artifact["source_body_sha256"]
                                 or any(term in body for term in (
                                     b"BanWebhook", b"FireWebhook", b"usedFeatures",
@@ -230,7 +230,7 @@ def verify() -> int:
                         license_bytes = header.split(begin, 1)[1].split(end, 1)[0]
                         if hashlib.sha256(license_bytes).hexdigest() != source["license_sha256"]:
                             raise ValueError(f"Altered upstream MIT license: {name}")
-                        if name == "dobf scripts 1.0/Anime Fighters Simulator - PSU (partial).lua":
+                        if name == "catalog/Anime Fighters Simulator - PSU (partial).lua":
                             recovery = artifact["recovery"]
                             if (artifact["recovery_tool"].encode() not in header
                                     or b"4042427666" not in header
@@ -253,7 +253,7 @@ def verify() -> int:
                                     or any(token in body.lower() for token in
                                            (b"https://", b"httpget(", b"loadstring("))):
                                 raise ValueError(f"Incomplete or unsafe partial PSU recovery: {name}")
-                        if name == "dobf scripts 1.0/Item Factory - MoonSec V3 (partial).lua":
+                        if name == "catalog/Item Factory - MoonSec V3 (partial).lua":
                             recovery = artifact["recovery"]
                             if (artifact["recovery_tool"].encode() not in header
                                     or b"FAIL Lua 5.1 bytecode verification" not in header
@@ -391,12 +391,12 @@ def verify() -> int:
                 else:
                     if b"MIT License" not in header[:2500]:
                         raise ValueError(f"Missing license in {name}")
-                    if name == "dobf scripts 1.0/Bloxstrike - Hotline UI.lua":
+                    if name == "catalog/Bloxstrike - Hotline UI.lua":
                         if b"HttpGet(" in body or b"loadstring(" in body:
                             raise ValueError("Bloxstrike telemetry loader must stay removed")
             total += 1
         print(f"OK  {report_name}")
-    output_dir = ROOT / "dobf scripts 1.0"
+    output_dir = ROOT / "catalog"
     if not output_dir.is_dir() or output_dir.is_symlink():
         raise ValueError("Missing published results directory")
     for file in output_dir.iterdir():
@@ -404,7 +404,7 @@ def verify() -> int:
             if not file.is_file() or file.is_symlink():
                 raise ValueError("Unexpected README symlink or directory")
             continue
-        if not file.is_file() or file.is_symlink() or f"dobf scripts 1.0/{file.name}" not in published:
+        if not file.is_file() or file.is_symlink() or f"catalog/{file.name}" not in published:
             raise ValueError(f"Unlisted output in results directory: {file}")
     print(f"Verified {total} published game files (not behavioral equivalence).")
     return total

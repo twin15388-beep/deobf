@@ -29,8 +29,8 @@ MAX_BODY = 4_000_000
 MAX_HAR = 20_000_000
 MAX_DEPTH = 6
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = (ROOT / "dobf scripts 1.0").resolve()
-PRIVATE_OUTPUT = (ROOT / "local-results").resolve()
+CATALOG = (ROOT / "catalog").resolve()
+PRIVATE_OUTPUT = (ROOT / "work").resolve()
 
 # Hostnames must match exactly or be subdomains, not merely contain the name.
 PROVIDERS = {"luarmor": "luarmor.net", "jnkie": "jnkie.com"}
@@ -528,7 +528,7 @@ def export_payload(path: Path, decoded: Decoded) -> None:
         raise SnapshotError("no code payload to export (loader/auth/transport is not a recovery)")
     target = path.resolve()
     if (target == ROOT or ROOT in target.parents) and PRIVATE_OUTPUT not in target.parents:
-        raise SnapshotError("repository output must be under ignored local-results/ (or outside the repo)")
+        raise SnapshotError("repository output must be under ignored work/ (or outside the repo)")
     path.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive create prevents silent overwrites; only explicit --out writes code.
     with path.open("xb") as dest:

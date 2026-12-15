@@ -1,6 +1,6 @@
 -- Offline mock test of the RECOVERED WAD output, never its protected README.
 -- No real HttpGet/loadstring, Roblox services, file APIs, or external UI execute.
--- Lua 5.1: lua tests/test_fight_your_zombie.lua 'dobf scripts 1.0/Fight Your Zombie - MoMoHub.lua'
+-- Lua 5.1: lua tests/test_fight_your_zombie.lua 'catalog/Fight Your Zombie - MoMoHub.lua'
 local path = assert(arg[1], "pass the recovered Lua file")
 local events, controls, loops = {}, {}, {}
 local function record(kind, value)
